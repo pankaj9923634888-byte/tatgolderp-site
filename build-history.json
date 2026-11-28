@@ -1,16 +1,30 @@
 {
- "generated": "2026-11-27T00:44:51Z",
+ "generated": "2026-11-28T19:01:12Z",
  "source": {
-  "head": "cf56624",
-  "commits": 434
+  "head": "1621382",
+  "commits": 435
  },
  "site": {
-  "deploys": 380,
-  "builds": 365,
+  "deploys": 381,
+  "builds": 366,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-11-27T00:27:41Z"
+  "latest": "2026-11-27T01:00:57Z"
  },
  "builds": [
+  {
+   "no": 366,
+   "build": "20261127-005012",
+   "built": "2026-11-27T00:50:12Z",
+   "published": "2026-11-27T01:00:57Z",
+   "republished": [],
+   "notes": [
+    "Ledger: Cancel beside Edit on a Receipt & Payment voucher, a bill balance receipt or an order advance — the owner, a manager or a voucher editor cancels at once (a reversal puts the money back and the entry leaves the book and the reports); other logins ask the owner"
+   ],
+   "commits": [
+    "1621382"
+   ],
+   "refs": []
+  },
   {
    "no": 365,
    "build": "20261127-001609",
@@ -5603,7 +5617,9 @@
  ],
  "pending": {
   "notes": [
-   "Ledger: Cancel beside Edit on a Receipt & Payment voucher, a bill balance receipt or an order advance — the owner, a manager or a voucher editor cancels at once (a reversal puts the money back and the entry leaves the book and the reports); other logins ask the owner"
+   "Price Check: a salesman's discount request (Forward) now rings as a notification on the manager's and the owner's devices; tapping it opens the request in the sales app",
+   "Sales app: the extra discount is given on the manager's own device and the final token prints there; the salesman's screen shows the final price and does not print it",
+   "Price Check: the manager's code is no longer typed on the salesman's tab — a discount above the salesman's goes only through the request"
   ],
   "commits": []
  }
