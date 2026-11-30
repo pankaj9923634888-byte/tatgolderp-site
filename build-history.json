@@ -1,16 +1,49 @@
 {
- "generated": "2026-11-30T13:21:30Z",
+ "generated": "2026-11-30T15:51:40Z",
  "source": {
-  "head": "d0f743c",
-  "commits": 436
+  "head": "7d29dd2",
+  "commits": 438
  },
  "site": {
-  "deploys": 382,
-  "builds": 367,
+  "deploys": 384,
+  "builds": 369,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-11-28T19:18:07Z"
+  "latest": "2026-11-30T14:55:16Z"
  },
  "builds": [
+  {
+   "no": 369,
+   "build": "20261130-144834",
+   "built": "2026-11-30T14:48:34Z",
+   "published": "2026-11-30T14:55:16Z",
+   "republished": [],
+   "notes": [
+    "Attendance taken by the manager on the shop iPad: HR → Punch staff (first tab) for the logins of attendance_punch_logins (vishal, owner, pankaj) lists the A&D staff (attendance_kiosk_shops) with today's in / out and who took it; a tap opens the iPad camera (back camera, Switch camera), the photo is stamped and the punch saved for that person by the same server rules; the A&D staff can no longer punch on their own phones (APK / web app show 'taken by the manager', the server refuses); the Sales App login opens the Price Check + token only — no Home, Search, Alerts, History or attendance"
+   ],
+   "commits": [
+    "7d29dd2"
+   ],
+   "refs": [
+    "sql/279"
+   ]
+  },
+  {
+   "no": 368,
+   "build": "20261130-132137",
+   "built": "2026-11-30T13:21:37Z",
+   "published": "2026-11-30T13:43:46Z",
+   "republished": [],
+   "notes": [
+    "Sale Bill, Sale Bill (RD) and Purchase (RD): a GST On / Off switch on each bill for the owner logins",
+    "A bill made with GST off carries no GST and is recorded with nil GST in the books, the GST Report and the Tally export; a sale prints as Bill of Supply"
+   ],
+   "commits": [
+    "ab9f18d"
+   ],
+   "refs": [
+    "sql/278"
+   ]
+  },
   {
    "no": 367,
    "build": "20261128-190130",
@@ -5635,8 +5668,7 @@
  ],
  "pending": {
   "notes": [
-   "Sale Bill, Sale Bill (RD) and Purchase (RD): a GST On / Off switch on each bill for the owner logins",
-   "A bill made with GST off carries no GST and is recorded with nil GST in the books, the GST Report and the Tally export; a sale prints as Bill of Supply"
+   "Branch Health: a PDF button at the top, beside the period, prints every shop side by side with the total for the period chosen, whichever shop is picked below"
   ],
   "commits": []
  }
