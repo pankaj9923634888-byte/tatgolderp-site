@@ -32,6 +32,7 @@
     const r = data.record, started = !!r?.checkIn, finished = !!r?.checkOut;
     const blocked = data.locked || data.joined > data.today;
     const isOff = C.weekday(data.today) === data.weeklyOff;
+    const byManager = window.me?.managerPunch === true;   // sql/279: this shop's staff are punched on the manager's iPad
 
     $("#main").innerHTML = `
       <div class="heading"><div><h2>My attendance</h2>
@@ -45,10 +46,10 @@
           <div><span>In</span><strong>${clockTime(r?.checkIn)}</strong></div>
           <div><span>Out</span><strong>${clockTime(r?.checkOut)}</strong></div>
         </div>
-        <div class="camera-controls">
+        ${byManager ? `<p class="notice" data-manager-punch>Your attendance is taken by the manager on the shop iPad — go to him at the start and the end of the day.${window.me?.canPunchStaff ? " Your own punch: open <b>Punch staff</b> and choose your name." : ""}</p>` : `<div class="camera-controls">
           <button class="btn" id="att-in" type="button" ${started || blocked ? "disabled" : ""}>Photo punch-in</button>
           <button class="btn ghost" id="att-out" type="button" ${!started || finished || blocked ? "disabled" : ""}>Photo punch-out</button>
-        </div>
+        </div>`}
         <div class="photo-links" style="margin-top:12px">${photoLinks(r)}</div>
         ${isOff && !started ? `<p class="notice">Today is your weekly off. If you do come in, punch as usual — the day stays a weekly off and is not counted as work.</p>` : ""}
         ${blocked ? `<p class="notice">${data.locked ? "This month's payroll is approved, so attendance is locked. Speak to Admin." : "Your attendance starts on " + dmy(data.joined) + "."}</p>` : ""}
@@ -96,6 +97,7 @@
         refresh.disabled = false;
       }
     };
+    if (byManager) return;
     $("#att-in").onclick = () => punch("IN");
     $("#att-out").onclick = () => punch("OUT");
   }

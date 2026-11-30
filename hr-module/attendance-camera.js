@@ -59,12 +59,17 @@
     }
   }
 
-  function captureAndPunch(action, employeeName) {
+  // opts (sql/279, 30 Nov 2026 — attendance taken by the manager on the shop iPad): { employeeId } punches THAT employee
+  // through api.hr_kiosk_photo_prepare / api.hr_kiosk_punch; the iPad starts on its back camera (he points it at the person),
+  // with "Switch camera" for the front one.
+  function captureAndPunch(action, employeeName, opts = {}) {
+    const kiosk = !!opts.employeeId;
+    let facing = kiosk ? "environment" : "user";
     return new Promise(resolve => {
       const title = action === "IN" ? "Photo punch-in" : "Photo punch-out";
       const dialog = shell(title), body = dialog.querySelector(".camera-body"), close = dialog.querySelector("[data-close]");
       body.innerHTML = `
-        <p class="camera-instruction">${esc(employeeName)} · keep your face clearly visible, then take the photo.</p>
+        <p class="camera-instruction">${esc(employeeName)} · ${kiosk ? "point the camera at the person — the face clearly visible — then take the photo." : "keep your face clearly visible, then take the photo."}</p>
         <div class="camera-frame"><video autoplay muted playsinline aria-label="Live camera"></video><img alt="Your photo to review" hidden><span class="camera-placeholder">Opening camera…</span></div>
         <p class="camera-status" role="status" aria-live="polite"></p>
         <p class="err" role="alert" hidden></p>
@@ -73,8 +78,9 @@
           <button type="button" class="btn ghost" data-retake hidden>Retake</button>
           <button type="button" class="btn" data-confirm hidden>Use photo &amp; ${action === "IN" ? "punch in" : "punch out"}</button>
           <button type="button" class="btn ghost" data-retry hidden>Open camera again</button>
+          <button type="button" class="btn ghost" data-flip>Switch camera</button>
         </div>
-        <p class="note">The date, time and location are stamped onto the photo and saved with it. Your punch time comes from the server, not this device.</p>`;
+        <p class="note">The date, time and location are stamped onto the photo and saved with it. ${kiosk ? "The punch time comes from the server, not this iPad." : "Your punch time comes from the server, not this device."}</p>`;
 
       const video = body.querySelector("video"), img = body.querySelector("img"), frame = body.querySelector(".camera-frame");
       // The box takes the shape of the live stream (portrait on a phone held upright, landscape on a laptop) so the
@@ -90,7 +96,7 @@
       const setMirror = on => { mirrored = on; video.style.transform = on ? "scaleX(-1)" : ""; };
       const placeholder = body.querySelector(".camera-placeholder"), status = body.querySelector(".camera-status"), errorBox = body.querySelector(".err");
       const capture = body.querySelector("[data-capture]"), retake = body.querySelector("[data-retake]");
-      const confirm = body.querySelector("[data-confirm]"), retry = body.querySelector("[data-retry]");
+      const confirm = body.querySelector("[data-confirm]"), retry = body.querySelector("[data-retry]"), flip = body.querySelector("[data-flip]");
 
       let stream = null, blob = null, objectUrl = null, prepared = null, uploaded = false;
       let busy = false, result = null, generation = 0, savedAttempt = false, punchLoc = null;
@@ -117,16 +123,16 @@
         stop(); revoke(); blob = null; prepared = null; uploaded = false; savedAttempt = false;
         errorBox.hidden = true; status.textContent = "";
         img.hidden = true; video.hidden = false; placeholder.hidden = false; placeholder.textContent = "Opening camera…";
-        capture.hidden = false; retake.hidden = true; confirm.hidden = true; retry.hidden = true;
+        capture.hidden = false; retake.hidden = true; confirm.hidden = true; retry.hidden = true; flip.hidden = false;
         const current = generation;
         try {
           if (!window.isSecureContext) throw new Error("Open the app on its https:// address to use the camera.");
           if (!navigator.mediaDevices?.getUserMedia) throw new Error("The camera is not available in this browser. Use Safari or Chrome on your phone.");
-          const media = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "user" }, width: { ideal: 1280 }, height: { ideal: 960 } } });
+          const media = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 960 } } });
           if (!dialog.open || current !== generation || document.hidden) { media.getTracks().forEach(t => t.stop()); return; }
           stream = media; video.srcObject = media; video.muted = true;
           const settings = media.getVideoTracks()[0]?.getSettings?.() || {};
-          setMirror(settings.facingMode ? settings.facingMode === "user" : true);   // phones: the selfie camera; no facingMode reported = a laptop webcam, also mirrored
+          setMirror(settings.facingMode ? settings.facingMode === "user" : facing === "user");   // phones: the selfie camera; no facingMode reported = a laptop webcam, also mirrored
           video.onloadeddata = () => { if (dialog.open && stream && video.videoWidth) { fitFrame(); capture.disabled = false; placeholder.hidden = true; } };
           video.onresize = fitFrame;   // the phone was turned: the stream re-orients, the box follows
           await video.play();
@@ -162,11 +168,12 @@
           blob = photo; stop(); revoke();
           objectUrl = URL.createObjectURL(blob); img.src = objectUrl;
           video.hidden = true; img.hidden = false; placeholder.hidden = true;
-          capture.hidden = true; retake.hidden = false; confirm.hidden = false;
+          capture.hidden = true; retake.hidden = false; confirm.hidden = false; flip.hidden = true;
           status.textContent = "Photo and location ready. Check the photo, then confirm.";
         } catch (err) { fail(err.message); capture.disabled = !stream; }
       };
       retake.onclick = openCamera; retry.onclick = openCamera;
+      flip.onclick = () => { if (busy) return; facing = facing === "user" ? "environment" : "user"; openCamera(); };
 
       confirm.onclick = async () => {
         if (busy || !blob) return;
@@ -174,7 +181,7 @@
         status.textContent = "Saving the photo and your punch…";
         try {
           if (!prepared) {
-            const { data, error } = await sb.rpc("hr_photo_prepare", { p_action: action });
+            const { data, error } = kiosk ? await sb.rpc("hr_kiosk_photo_prepare", { p_employee: opts.employeeId, p_action: action }) : await sb.rpc("hr_photo_prepare", { p_action: action });
             if (error) throw error;
             if (data.alreadyDone) { result = data.attendance; dialog.close(); return; }
             prepared = data;
@@ -187,7 +194,8 @@
             uploaded = true;
           }
           savedAttempt = true;
-          const { data, error } = await sb.rpc("hr_punch", { p_action: action, p_photo_token: prepared.token, p_lat: punchLoc?.lat ?? null, p_lng: punchLoc?.lng ?? null });
+          const args = { p_action: action, p_photo_token: prepared.token, p_lat: punchLoc?.lat ?? null, p_lng: punchLoc?.lng ?? null };
+          const { data, error } = kiosk ? await sb.rpc("hr_kiosk_punch", { p_employee: opts.employeeId, ...args }) : await sb.rpc("hr_punch", args);
           if (error) throw error;
           result = data; dialog.close();
         } catch (err) {

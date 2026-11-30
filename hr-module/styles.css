@@ -201,3 +201,18 @@ td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
   .facts{grid-template-columns:repeat(2,1fr)}
 }
 @media print{ .topbar,.tabbar,.btn{display:none !important} body{background:#fff} }
+
+/* ---------- Punch staff (sql/279): the manager's iPad ---------- */
+.ks-counts{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px}
+.ks-search{margin:0 0 4px}
+.ks-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-top:8px}
+.ks-card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px; display:flex; flex-direction:column; gap:10px; border-left:5px solid var(--line)}
+.ks-card.in{border-left-color:var(--green)} .ks-card.out{border-left-color:var(--dim); opacity:.85}
+.ks-who{display:flex; align-items:center; gap:10px}
+.ks-who b{display:block; font-size:16px} .ks-who .dim{font-size:12px}
+.ks-initial{width:40px; height:40px; border-radius:50%; display:grid; place-content:center; background:var(--gold-soft); color:var(--gold); font-weight:700; flex:none}
+.ks-times{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ks-times span{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--dim)}
+.ks-times b{font-size:18px} .ks-times small{display:block; font-size:11px; color:var(--dim)}
+.ks-actions .btn{width:100%; min-height:48px; font-size:16px}
+.ks-done{display:block; text-align:center; padding:12px 0}
