@@ -1,16 +1,50 @@
 {
- "generated": "2026-11-30T16:08:26Z",
+ "generated": "2026-12-01T13:15:34Z",
  "source": {
-  "head": "ff53799",
-  "commits": 439
+  "head": "900bcdd",
+  "commits": 442
  },
  "site": {
-  "deploys": 385,
-  "builds": 370,
+  "deploys": 387,
+  "builds": 372,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-11-30T16:05:13Z"
+  "latest": "2026-11-30T18:00:52Z"
  },
  "builds": [
+  {
+   "no": 372,
+   "build": "20261130-175338",
+   "built": "2026-11-30T17:53:38Z",
+   "published": "2026-11-30T18:00:52Z",
+   "republished": [],
+   "notes": [
+    "Branch Health: the shop cards are laid out evenly — the shop name, the stock and the signals stay inside each card",
+    "A message at 6 PM every day with the gold and silver to book: metal sold and ordered that day, less the old metal bought"
+   ],
+   "commits": [
+    "a583edc"
+   ],
+   "refs": [
+    "sql/281"
+   ]
+  },
+  {
+   "no": 371,
+   "build": "20261130-161517",
+   "built": "2026-11-30T16:15:17Z",
+   "published": "2026-11-30T16:42:46Z",
+   "republished": [],
+   "notes": [
+    "Branch Health: each shop's card shows its stock now — gold and silver weight, pieces and metal value at today's rate — and what it holds beside the stock (vault, labeling lots, old gold, pieces out on approval)",
+    "Branch Health: Stock · Gold and Stock · Silver rows in the table, with the stock by purity and by type; Head Office is listed for the stock it holds"
+   ],
+   "commits": [
+    "90ba473"
+   ],
+   "refs": [
+    "sql/280"
+   ]
+  },
   {
    "no": 370,
    "build": "20261130-155526",
@@ -5682,9 +5716,14 @@
  ],
  "pending": {
   "notes": [
-   "Branch Health: each shop's card shows its stock now — gold and silver weight, pieces and metal value at today's rate — and what it holds beside the stock (vault, labeling lots, old gold, pieces out on approval)",
-   "Branch Health: Stock · Gold and Stock · Silver rows in the table, with the stock by purity and by type; Head Office is listed for the stock it holds"
+   "Users & Logins list fits its card - no side scroll: fixed table layout with set column widths, Screens shown under the role ('n screens only'), Edit / Deactivate wrap inside the row, Mobile hidden under 1180 px, Branches + Last login under 640 px; maintenance file for rohini (Attendance only -> Sales App, OZR, salesman row)",
+   "Diamond labels: each piece is labeled with its diamond rate per carat; the diamond amount is the carat weight × the rate",
+   "Sale Bill: the diamonds of a piece show on a row of their own — carat weight, rate per carat and amount; the rate per carat can be changed on the bill",
+   "Printed bill, WhatsApp PDF and estimate: the diamonds print on their own row with the carat weight and the rate per carat",
+   "Users & Logins: the list fits its card without scrolling sideways"
   ],
-  "commits": []
+  "commits": [
+   "900bcdd"
+  ]
  }
 }
