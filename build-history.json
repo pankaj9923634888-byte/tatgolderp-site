@@ -1,16 +1,49 @@
 {
- "generated": "2026-12-01T13:15:34Z",
+ "generated": "2026-12-02T19:21:51Z",
  "source": {
-  "head": "900bcdd",
-  "commits": 442
+  "head": "010928e",
+  "commits": 447
  },
  "site": {
-  "deploys": 387,
-  "builds": 372,
+  "deploys": 389,
+  "builds": 374,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-11-30T18:00:52Z"
+  "latest": "2026-12-01T13:30:07Z"
  },
  "builds": [
+  {
+   "no": 374,
+   "build": "20261201-131535",
+   "built": "2026-12-01T13:15:35Z",
+   "published": "2026-12-01T13:30:07Z",
+   "republished": [],
+   "notes": [
+    "Diamond labels: each piece is labeled with its diamond rate per carat; the diamond amount is the carat weight × the rate",
+    "Sale Bill: the diamonds of a piece show on a row of their own — carat weight, rate per carat and amount; the rate per carat can be changed on the bill",
+    "Printed bill, WhatsApp PDF and estimate: the diamonds print on their own row with the carat weight and the rate per carat"
+   ],
+   "commits": [
+    "0958805",
+    "38ad45f"
+   ],
+   "refs": [
+    "sql/282"
+   ]
+  },
+  {
+   "no": 373,
+   "build": "20261201-130505",
+   "built": "2026-12-01T13:05:05Z",
+   "published": "2026-12-01T13:17:58Z",
+   "republished": [],
+   "notes": [
+    "Users & Logins list fits its card - no side scroll: fixed table layout with set column widths, Screens shown under the role ('n screens only'), Edit / Deactivate wrap inside the row, Mobile hidden under 1180 px, Branches + Last login under 640 px; maintenance file for rohini (Attendance only -> Sales App, OZR, salesman row)"
+   ],
+   "commits": [
+    "900bcdd"
+   ],
+   "refs": []
+  },
   {
    "no": 372,
    "build": "20261130-175338",
@@ -5716,14 +5749,16 @@
  ],
  "pending": {
   "notes": [
-   "Users & Logins list fits its card - no side scroll: fixed table layout with set column widths, Screens shown under the role ('n screens only'), Edit / Deactivate wrap inside the row, Mobile hidden under 1180 px, Branches + Last login under 640 px; maintenance file for rohini (Attendance only -> Sales App, OZR, salesman row)",
-   "Diamond labels: each piece is labeled with its diamond rate per carat; the diamond amount is the carat weight × the rate",
-   "Sale Bill: the diamonds of a piece show on a row of their own — carat weight, rate per carat and amount; the rate per carat can be changed on the bill",
-   "Printed bill, WhatsApp PDF and estimate: the diamonds print on their own row with the carat weight and the rate per carat",
-   "Users & Logins: the list fits its card without scrolling sideways"
+   "Masters → Salesmen: every Sales App login is listed as a salesman, so it can be chosen for an item on the Sale Bill",
+   "Manager Desk: every Manager login can add and change salesmen from the new Salesmen tile",
+   "Hallmark Desk: Swapnil can add a hallmarking centre and set its rate and licence",
+   "Stock Transfer: Recent transfers can be filtered by From branch and To branch, sorted by any column, show a totals row, and export to PDF and Excel",
+   "Stock Transfer: the Recent transfers PDF and Excel end with a metal and purity-wise summary, so gold and silver moved on the same note are kept apart"
   ],
   "commits": [
-   "900bcdd"
+   "bf4bbff",
+   "9066e4c",
+   "010928e"
   ]
  }
 }
