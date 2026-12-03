@@ -1,16 +1,37 @@
 {
- "generated": "2026-12-03T03:13:39Z",
+ "generated": "2026-12-03T03:47:03Z",
  "source": {
-  "head": "1feaf76",
-  "commits": 450
+  "head": "3d9ac4f",
+  "commits": 453
  },
  "site": {
-  "deploys": 390,
-  "builds": 375,
+  "deploys": 391,
+  "builds": 376,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-02T19:42:08Z"
+  "latest": "2026-12-03T03:25:00Z"
  },
  "builds": [
+  {
+   "no": 376,
+   "build": "20261203-031912",
+   "built": "2026-12-03T03:19:12Z",
+   "published": "2026-12-03T03:25:00Z",
+   "republished": [],
+   "notes": [
+    "Receipt & Payment: a new Contra tab — cash deposited in the bank, cash withdrawn from the bank, and bank to bank transfers (UPI, card and cheque money still goes to the bank from the Clearing screen)",
+    "Receipt & Payment: cash sent to another branch is entered once and posted at both branches through the new Inter-branch Transfer ledger; cancelling either voucher cancels the other",
+    "Contra vouchers print and save as PDF as a Contra Voucher, show as Contra on the statement, and are cancelled and entered again instead of edited",
+    "Day Report: cash received from another branch is not listed under money not from customers"
+   ],
+   "commits": [
+    "f8cb346",
+    "1feaf76",
+    "9dde305"
+   ],
+   "refs": [
+    "sql/286"
+   ]
+  },
   {
    "no": 375,
    "build": "20261202-193707",
@@ -5775,11 +5796,11 @@
  ],
  "pending": {
   "notes": [
-   "Receipt & Payment: a Contra tab — cash deposited in or withdrawn from the bank, bank to bank, and cash sent to another branch, posted at both branches in one entry"
+   "Receipt & Payment → Contra: From and To both list Cash in Hand and every bank — cash to bank, bank to cash, bank to bank — and To also lists the cash of the other branches; the type of the contra shows by itself, and one click swaps From and To"
   ],
   "commits": [
-   "f8cb346",
-   "1feaf76"
+   "ec0dc1f",
+   "3d9ac4f"
   ]
  }
 }
