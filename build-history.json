@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-03T03:47:03Z",
+ "generated": "2026-12-03T06:10:06Z",
  "source": {
-  "head": "3d9ac4f",
-  "commits": 453
+  "head": "458af39",
+  "commits": 456
  },
  "site": {
   "deploys": 391,
@@ -5796,11 +5796,15 @@
  ],
  "pending": {
   "notes": [
-   "Receipt & Payment → Contra: From and To both list Cash in Hand and every bank — cash to bank, bank to cash, bank to bank — and To also lists the cash of the other branches; the type of the contra shows by itself, and one click swaps From and To"
+   "Receipt & Payment → Contra: From and To both list Cash in Hand and every bank — cash to bank, bank to cash, bank to bank — and To also lists the cash of the other branches; the type of the contra shows by itself, and one click swaps From and To",
+   "Purchase URD register → Profit / Loss: for any period, the old gold and old silver bought — grams, touch, fine, amount and rate per fine gram — and, Send by Send, what came back from the refinery against what was bought: fine back, touch gain or loss, value back, cost, refining charges and the profit or loss; a branch-wise view; PDF, Excel and phone PDF"
   ],
   "commits": [
    "ec0dc1f",
-   "3d9ac4f"
+   "3d9ac4f",
+   "979bfd6",
+   "59d7e73",
+   "458af39"
   ]
  }
 }
