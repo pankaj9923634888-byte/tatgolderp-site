@@ -1,16 +1,42 @@
 {
- "generated": "2026-12-02T19:21:51Z",
+ "generated": "2026-12-03T03:13:39Z",
  "source": {
-  "head": "010928e",
-  "commits": 447
+  "head": "1feaf76",
+  "commits": 450
  },
  "site": {
-  "deploys": 389,
-  "builds": 374,
+  "deploys": 390,
+  "builds": 375,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-01T13:30:07Z"
+  "latest": "2026-12-02T19:42:08Z"
  },
  "builds": [
+  {
+   "no": 375,
+   "build": "20261202-193707",
+   "built": "2026-12-02T19:37:07Z",
+   "published": "2026-12-02T19:42:08Z",
+   "republished": [],
+   "notes": [
+    "Masters → Salesmen: every Sales App login is listed as a salesman, so it can be chosen for an item on the Sale Bill",
+    "Manager Desk: every Manager login can add and change salesmen from the new Salesmen tile",
+    "Hallmark Desk: Swapnil can add a hallmarking centre and set its rate and licence",
+    "Stock Transfer: Recent transfers can be filtered by From branch and To branch, sorted by any column, show a totals row, and export to PDF and Excel",
+    "Stock Transfer: the Recent transfers PDF and Excel end with a metal and purity-wise summary, so gold and silver moved on the same note are kept apart"
+   ],
+   "commits": [
+    "bf4bbff",
+    "9066e4c",
+    "010928e",
+    "3bb6458"
+   ],
+   "refs": [
+    "sql/252",
+    "sql/283",
+    "sql/284",
+    "sql/285"
+   ]
+  },
   {
    "no": 374,
    "build": "20261201-131535",
@@ -5749,16 +5775,11 @@
  ],
  "pending": {
   "notes": [
-   "Masters → Salesmen: every Sales App login is listed as a salesman, so it can be chosen for an item on the Sale Bill",
-   "Manager Desk: every Manager login can add and change salesmen from the new Salesmen tile",
-   "Hallmark Desk: Swapnil can add a hallmarking centre and set its rate and licence",
-   "Stock Transfer: Recent transfers can be filtered by From branch and To branch, sorted by any column, show a totals row, and export to PDF and Excel",
-   "Stock Transfer: the Recent transfers PDF and Excel end with a metal and purity-wise summary, so gold and silver moved on the same note are kept apart"
+   "Receipt & Payment: a Contra tab — cash deposited in or withdrawn from the bank, bank to bank, and cash sent to another branch, posted at both branches in one entry"
   ],
   "commits": [
-   "bf4bbff",
-   "9066e4c",
-   "010928e"
+   "f8cb346",
+   "1feaf76"
   ]
  }
 }
