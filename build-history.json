@@ -1,16 +1,48 @@
 {
- "generated": "2026-12-03T06:10:06Z",
+ "generated": "2026-12-04T17:33:44Z",
  "source": {
-  "head": "458af39",
-  "commits": 456
+  "head": "f99c6d6",
+  "commits": 460
  },
  "site": {
-  "deploys": 391,
-  "builds": 376,
+  "deploys": 393,
+  "builds": 378,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-03T03:25:00Z"
+  "latest": "2026-12-03T06:41:38Z"
  },
  "builds": [
+  {
+   "no": 378,
+   "build": "20261203-061625",
+   "built": "2026-12-03T06:16:25Z",
+   "published": "2026-12-03T06:41:38Z",
+   "republished": [],
+   "notes": [],
+   "commits": [],
+   "refs": []
+  },
+  {
+   "no": 377,
+   "build": "20261203-034714",
+   "built": "2026-12-03T03:47:14Z",
+   "published": "2026-12-03T06:16:08Z",
+   "republished": [],
+   "notes": [
+    "Receipt & Payment → Contra: From and To both list Cash in Hand and every bank — cash to bank, bank to cash, bank to bank — and To also lists the cash of the other branches; the type of the contra shows by itself, and one click swaps From and To",
+    "Purchase URD register → Profit / Loss: for any period, the old gold and old silver bought — grams, touch, fine, amount and rate per fine gram — and, Send by Send, what came back from the refinery against what was bought: fine back, touch gain or loss, value back, cost, refining charges and the profit or loss; a branch-wise view; PDF, Excel and phone PDF"
+   ],
+   "commits": [
+    "ec0dc1f",
+    "3d9ac4f",
+    "979bfd6",
+    "59d7e73",
+    "458af39",
+    "f3571a3"
+   ],
+   "refs": [
+    "sql/287"
+   ]
+  },
   {
    "no": 376,
    "build": "20261203-031912",
@@ -5796,15 +5828,17 @@
  ],
  "pending": {
   "notes": [
-   "Receipt & Payment → Contra: From and To both list Cash in Hand and every bank — cash to bank, bank to cash, bank to bank — and To also lists the cash of the other branches; the type of the contra shows by itself, and one click swaps From and To",
-   "Purchase URD register → Profit / Loss: for any period, the old gold and old silver bought — grams, touch, fine, amount and rate per fine gram — and, Send by Send, what came back from the refinery against what was bought: fine back, touch gain or loss, value back, cost, refining charges and the profit or loss; a branch-wise view; PDF, Excel and phone PDF"
+   "Sales app: the manager takes the staff's attendance on the shop iPad from Home — Staff attendance shows who is not in yet, in and out, and Punch staff opens the photo punch list without leaving the app",
+   "Orders and repairs step by step (FMS): who does each step, when it is due and when it was done; most steps tick themselves from Orders & Repairs",
+   "My Tasks: the steps due and late for Back Office, the shop counters and the owner, with QC, the karigar's estimate and the courier docket answered there",
+   "CRM: the telecaller's order and repair calls on Today (confirm, supplier, photo OK, approval, ready, not collected) and a Late work tab with the week's score",
+   "Orders & Repairs: the job window shows each step planned and actual, and warns when the plan ends after the customer's date",
+   "FMS Processes: the order and repair steps as What · Who · How · When; the owner changes a step or switches it off"
   ],
   "commits": [
-   "ec0dc1f",
-   "3d9ac4f",
-   "979bfd6",
-   "59d7e73",
-   "458af39"
+   "f2f2106",
+   "befbbb2",
+   "f99c6d6"
   ]
  }
 }

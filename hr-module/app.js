@@ -17,16 +17,32 @@
   const signinError = message => { const box = $("#signin-error"); box.textContent = message; box.hidden = !message; };
 
   // ---------------------------------------------------------------- navigation
+  // r302 (4 Dec 2026, "vishal chya log in la attendance gheta yet nahi aahe"): the page that hosts this module may ask for ONE screen —
+  // ?only=punchstaff is the sales app's "Punch staff" on the manager's iPad: that screen alone, no tab bar, no top bar (the sales app
+  // has its own bar with Done) — or for the screen to open first (?tab=<key>). A screen the login may not open is never shown.
+  const asked = new URLSearchParams(window.location.search);
+  const onlyScreen = asked.get("only") || "", firstScreen = asked.get("tab") || "";
+
   window.buildNav = function () {
-    const keys = Object.keys(SCREENS).filter(k => SCREENS[k].roles.includes(me.role) && (!SCREENS[k].needsManager || me.canManageEmployees) && (!SCREENS[k].needsEmployee || me.employeeLinked) && (!SCREENS[k].needsPunch || me.canPunchStaff));
+    let keys = Object.keys(SCREENS).filter(k => SCREENS[k].roles.includes(me.role) && (!SCREENS[k].needsManager || me.canManageEmployees) && (!SCREENS[k].needsEmployee || me.employeeLinked) && (!SCREENS[k].needsPunch || me.canPunchStaff));
+    if (onlyScreen) {
+      keys = keys.filter(k => k === onlyScreen);
+      const top = document.querySelector("#app .topbar"); if (top) top.hidden = true;
+      $("#tabbar").hidden = true;
+      document.body.dataset.onlyScreen = onlyScreen;
+    }
     $("#tabbar").innerHTML = keys.map(k =>
       `<button class="tabbtn" type="button" data-t="${k}"><span class="ti">${SCREENS[k].icon}</span><span class="tl">${esc(SCREENS[k].label)}</span></button>`).join("");
     $("#tabbar").querySelectorAll(".tabbtn").forEach(b => { b.onclick = () => go(b.dataset.t); });
+    if (!keys.length && onlyScreen) {
+      $("#main").innerHTML = `<div class="panel" data-only-refused><h3>${esc(SCREENS[onlyScreen]?.label || "This screen")} is not open to this login</h3><p class="dim">Only the logins the owner named for it can use it. Ask the owner.</p></div>`;
+      return;
+    }
     if (!keys.length) {
       $("#main").innerHTML = `<div class="panel"><h3>Nothing assigned yet</h3><p class="dim">You are signed in as ${esc(me.email)}, but no employee record is linked to this login. Ask the owner to link your TatGold username to your employee record, then refresh.</p></div>`;
       return;
     }
-    go(keys.includes(tab) ? tab : keys[0]);
+    go(keys.includes(tab) ? tab : keys.includes(firstScreen) ? firstScreen : keys[0]);
   };
 
   window.go = async function (key) {
