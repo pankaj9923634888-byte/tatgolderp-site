@@ -1,16 +1,38 @@
 {
- "generated": "2026-12-05T02:16:57Z",
+ "generated": "2026-12-05T02:54:17Z",
  "source": {
-  "head": "295638d",
-  "commits": 463
+  "head": "976e107",
+  "commits": 466
  },
  "site": {
-  "deploys": 394,
-  "builds": 379,
+  "deploys": 395,
+  "builds": 380,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-04T17:41:40Z"
+  "latest": "2026-12-05T02:36:14Z"
  },
  "builds": [
+  {
+   "no": 380,
+   "build": "20261205-021734",
+   "built": "2026-12-05T02:17:34Z",
+   "published": "2026-12-05T02:36:14Z",
+   "republished": [],
+   "notes": [
+    "Sales app: New order — the salesman fills the customer's order on the shop tab (item, karat, weight, size, design, photos, stones, labour)",
+    "Each order slip gets a number at once; the tab shows it with a QR code, what to tell the customer, and today's slips",
+    "Customer Order: type the slip number or pick a waiting slip and the items come in with every detail; the cashier adds old gold, cash and the balance",
+    "Order print: the reference photo prints on the order, and a Karigar copy gives the details and photos without prices or the customer",
+    "Sales app: My order slips shows each slip as waiting at the counter or booked with its order number"
+   ],
+   "commits": [
+    "295638d",
+    "f6d30a5",
+    "a991cd5"
+   ],
+   "refs": [
+    "sql/289"
+   ]
+  },
   {
    "no": 379,
    "build": "20261204-173611",
@@ -5854,14 +5876,14 @@
  ],
  "pending": {
   "notes": [
-   "Sales app: New order — the salesman fills the customer's order on the shop tab (item, karat, weight, size, design, photos, stones, labour)",
-   "Each order slip gets a number at once; the tab shows it with a QR code, what to tell the customer, and today's slips",
-   "Customer Order: type the slip number or pick a waiting slip and the items come in with every detail; the cashier adds old gold, cash and the balance",
-   "Order print: the reference photo prints on the order, and a Karigar copy gives the details and photos without prices or the customer",
-   "Sales app: My order slips shows each slip as waiting at the counter or booked with its order number"
+   "CRM desk: Call campaigns — the telecaller calls a list of customers from a script and records what each one said",
+   "A campaign's list comes from the books by a rule (last bought, lifetime purchase, inactive, open enquiries, VIP) or from pasted numbers or an Excel file",
+   "Calling window: one customer at a time with the script filled in and their purchases; the answer is one key, with a reason or a date and a note",
+   "A visit booked on a call opens an enquiry with the visit day as its follow-up; a call back comes back on its day, no answer the next day (closed after 3)",
+   "Campaign result: called, visits, call backs and the bills made within 30 days of a call, answers and calls by day, with PDF and Excel"
   ],
   "commits": [
-   "295638d"
+   "976e107"
   ]
  }
 }
