@@ -1,16 +1,42 @@
 {
- "generated": "2026-12-04T17:33:44Z",
+ "generated": "2026-12-05T02:16:57Z",
  "source": {
-  "head": "f99c6d6",
-  "commits": 460
+  "head": "295638d",
+  "commits": 463
  },
  "site": {
-  "deploys": 393,
-  "builds": 378,
+  "deploys": 394,
+  "builds": 379,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-03T06:41:38Z"
+  "latest": "2026-12-04T17:41:40Z"
  },
  "builds": [
+  {
+   "no": 379,
+   "build": "20261204-173611",
+   "built": "2026-12-04T17:36:11Z",
+   "published": "2026-12-04T17:41:40Z",
+   "republished": [],
+   "notes": [
+    "Sales app: the manager takes the staff's attendance on the shop iPad from Home — Staff attendance shows who is not in yet, in and out, and Punch staff opens the photo punch list without leaving the app",
+    "Orders and repairs step by step (FMS): who does each step, when it is due and when it was done; most steps tick themselves from Orders & Repairs",
+    "My Tasks: the steps due and late for Back Office, the shop counters and the owner, with QC, the karigar's estimate and the courier docket answered there",
+    "CRM: the telecaller's order and repair calls on Today (confirm, supplier, photo OK, approval, ready, not collected) and a Late work tab with the week's score",
+    "Orders & Repairs: the job window shows each step planned and actual, and warns when the plan ends after the customer's date",
+    "FMS Processes: the order and repair steps as What · Who · How · When; the owner changes a step or switches it off"
+   ],
+   "commits": [
+    "f2f2106",
+    "befbbb2",
+    "f99c6d6",
+    "62499c6",
+    "5ca41eb"
+   ],
+   "refs": [
+    "sql/279",
+    "sql/288"
+   ]
+  },
   {
    "no": 378,
    "build": "20261203-061625",
@@ -50,8 +76,8 @@
    "published": "2026-12-03T03:25:00Z",
    "republished": [],
    "notes": [
-    "Receipt & Payment: a new Contra tab — cash deposited in the bank, cash withdrawn from the bank, and bank to bank transfers (UPI, card and cheque money still goes to the bank from the Clearing screen)",
-    "Receipt & Payment: cash sent to another branch is entered once and posted at both branches through the new Inter-branch Transfer ledger; cancelling either voucher cancels the other",
+    "Receipt & Payment: a new Contra tab — cash deposited in the bank or withdrawn from it, and bank to bank transfers",
+    "Receipt & Payment: cash sent to another branch is entered once and posted at both branches; cancelling either voucher cancels the other",
     "Contra vouchers print and save as PDF as a Contra Voucher, show as Contra on the statement, and are cancelled and entered again instead of edited",
     "Day Report: cash received from another branch is not listed under money not from customers"
    ],
@@ -5828,17 +5854,14 @@
  ],
  "pending": {
   "notes": [
-   "Sales app: the manager takes the staff's attendance on the shop iPad from Home — Staff attendance shows who is not in yet, in and out, and Punch staff opens the photo punch list without leaving the app",
-   "Orders and repairs step by step (FMS): who does each step, when it is due and when it was done; most steps tick themselves from Orders & Repairs",
-   "My Tasks: the steps due and late for Back Office, the shop counters and the owner, with QC, the karigar's estimate and the courier docket answered there",
-   "CRM: the telecaller's order and repair calls on Today (confirm, supplier, photo OK, approval, ready, not collected) and a Late work tab with the week's score",
-   "Orders & Repairs: the job window shows each step planned and actual, and warns when the plan ends after the customer's date",
-   "FMS Processes: the order and repair steps as What · Who · How · When; the owner changes a step or switches it off"
+   "Sales app: New order — the salesman fills the customer's order on the shop tab (item, karat, weight, size, design, photos, stones, labour)",
+   "Each order slip gets a number at once; the tab shows it with a QR code, what to tell the customer, and today's slips",
+   "Customer Order: type the slip number or pick a waiting slip and the items come in with every detail; the cashier adds old gold, cash and the balance",
+   "Order print: the reference photo prints on the order, and a Karigar copy gives the details and photos without prices or the customer",
+   "Sales app: My order slips shows each slip as waiting at the counter or booked with its order number"
   ],
   "commits": [
-   "f2f2106",
-   "befbbb2",
-   "f99c6d6"
+   "295638d"
   ]
  }
 }
