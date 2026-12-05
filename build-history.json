@@ -1,16 +1,37 @@
 {
- "generated": "2026-12-05T02:54:17Z",
+ "generated": "2026-12-05T04:40:22Z",
  "source": {
-  "head": "976e107",
-  "commits": 466
+  "head": "7c0939b",
+  "commits": 468
  },
  "site": {
-  "deploys": 395,
-  "builds": 380,
+  "deploys": 396,
+  "builds": 381,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-05T02:36:14Z"
+  "latest": "2026-12-05T03:18:39Z"
  },
  "builds": [
+  {
+   "no": 381,
+   "build": "20261205-025621",
+   "built": "2026-12-05T02:56:21Z",
+   "published": "2026-12-05T03:18:39Z",
+   "republished": [],
+   "notes": [
+    "CRM desk: Call campaigns — the telecaller calls a list of customers from a script and records what each one said",
+    "A campaign's list comes from the books by a rule (last bought, lifetime purchase, inactive, open enquiries, VIP) or from pasted numbers or an Excel file",
+    "Calling window: one customer at a time with the script filled in and their purchases; the answer is one key, with a reason or a date and a note",
+    "A visit booked on a call opens an enquiry with the visit day as its follow-up; a call back comes back on its day, no answer the next day (closed after 3)",
+    "Campaign result: called, visits, call backs and the bills made within 30 days of a call, answers and calls by day, with PDF and Excel"
+   ],
+   "commits": [
+    "976e107",
+    "b8a78a8"
+   ],
+   "refs": [
+    "sql/290"
+   ]
+  },
   {
    "no": 380,
    "build": "20261205-021734",
@@ -5876,14 +5897,14 @@
  ],
  "pending": {
   "notes": [
-   "CRM desk: Call campaigns — the telecaller calls a list of customers from a script and records what each one said",
-   "A campaign's list comes from the books by a rule (last bought, lifetime purchase, inactive, open enquiries, VIP) or from pasted numbers or an Excel file",
-   "Calling window: one customer at a time with the script filled in and their purchases; the answer is one key, with a reason or a date and a note",
-   "A visit booked on a call opens an enquiry with the visit day as its follow-up; a call back comes back on its day, no answer the next day (closed after 3)",
-   "Campaign result: called, visits, call backs and the bills made within 30 days of a call, answers and calls by day, with PDF and Excel"
+   "Recovery in FMS: customers with money due on old bills come to the owner's phone — Call, Hold 15 days or Hold 1 month",
+   "Recovery calls: three calls two working days apart (or on the date the customer gives), then the result; refused or rigid goes back to the owner",
+   "A recovery case closes by itself when the customer has paid; switching recovery on turns the CRM's bill-balance reminders off",
+   "Job photos: whoever has the piece takes its photo from the job window or the QC / Back / Ready rows",
+   "The telecaller sends the finished piece's photo to the customer on WhatsApp from the Photo OK and Repair ready calls"
   ],
   "commits": [
-   "976e107"
+   "7c0939b"
   ]
  }
 }
