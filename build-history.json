@@ -1,16 +1,37 @@
 {
- "generated": "2026-12-05T04:40:22Z",
+ "generated": "2026-12-06T08:22:10Z",
  "source": {
-  "head": "7c0939b",
-  "commits": 468
+  "head": "b27975f",
+  "commits": 470
  },
  "site": {
-  "deploys": 396,
-  "builds": 381,
+  "deploys": 397,
+  "builds": 382,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-05T03:18:39Z"
+  "latest": "2026-12-05T05:33:07Z"
  },
  "builds": [
+  {
+   "no": 382,
+   "build": "20261205-044747",
+   "built": "2026-12-05T04:47:47Z",
+   "published": "2026-12-05T05:33:07Z",
+   "republished": [],
+   "notes": [
+    "Recovery in FMS: customers with money due on old bills come to the owner's phone — Call, Hold 15 days or Hold 1 month",
+    "Recovery calls: three calls two working days apart (or on the date the customer gives), then the result; refused or rigid goes back to the owner",
+    "A recovery case closes by itself when the customer has paid; switching recovery on turns the CRM's bill-balance reminders off",
+    "Job photos: whoever has the piece takes its photo from the job window or the QC / Back / Ready rows",
+    "The telecaller sends the finished piece's photo to the customer on WhatsApp from the Photo OK and Repair ready calls"
+   ],
+   "commits": [
+    "7c0939b",
+    "43b2397"
+   ],
+   "refs": [
+    "sql/291"
+   ]
+  },
   {
    "no": 381,
    "build": "20261205-025621",
@@ -5897,14 +5918,11 @@
  ],
  "pending": {
   "notes": [
-   "Recovery in FMS: customers with money due on old bills come to the owner's phone — Call, Hold 15 days or Hold 1 month",
-   "Recovery calls: three calls two working days apart (or on the date the customer gives), then the result; refused or rigid goes back to the owner",
-   "A recovery case closes by itself when the customer has paid; switching recovery on turns the CRM's bill-balance reminders off",
-   "Job photos: whoever has the piece takes its photo from the job window or the QC / Back / Ready rows",
-   "The telecaller sends the finished piece's photo to the customer on WhatsApp from the Photo OK and Repair ready calls"
+   "Refinery vouchers list: the metal and the gross weight now have columns of their own",
+   "Refinery vouchers list: a voucher with gold and silver shows each metal on its own line, with its own gross and fine"
   ],
   "commits": [
-   "7c0939b"
+   "b27975f"
   ]
  }
 }
