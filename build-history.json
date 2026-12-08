@@ -1,16 +1,45 @@
 {
- "generated": "2026-12-06T12:06:53Z",
+ "generated": "2026-12-08T17:11:49Z",
  "source": {
-  "head": "f4c64d7",
-  "commits": 477
+  "head": "91a1b8b",
+  "commits": 479
  },
  "site": {
-  "deploys": 399,
-  "builds": 384,
+  "deploys": 400,
+  "builds": 385,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-06T11:53:50Z"
+  "latest": "2026-12-08T09:04:35Z"
  },
  "builds": [
+  {
+   "no": 385,
+   "build": "20261208-083847",
+   "built": "2026-12-08T08:38:47Z",
+   "published": "2026-12-08T09:04:35Z",
+   "republished": [],
+   "notes": [
+    "Sale Bill of an order: a scanned piece asks which order item it is for, so it is billed at the order's booked rate",
+    "Sale Bill of an order: the owner's logins can type the booked rate and the sale rate of the extra grams separately",
+    "Sale Bill of an order: a piece scanned before the order is chosen is also asked about when the order is chosen",
+    "Customer orders: an Order Settlement print shows the weight ordered and delivered, the bill, the advance and the balance to pay or the excess",
+    "Order bills: money left over after the bill can be kept on the customer's account or refunded at once by cash or bank",
+    "Not in stock: a new window lists the items typed by hand on Sale Bills — waiting for a label, settled, back in stock or taken out — with Excel and PDF",
+    "Not in stock: scanning the label of the real piece settles a typed item; the label leaves stock on the same bill and its cost is booked to that bill",
+    "Not in stock: a settlement can be undone; a bill with a settled item is cancelled or edited only after its settlement is undone",
+    "Not in stock: a typed item back in stock with no piece in the shop can be taken out of stock"
+   ],
+   "commits": [
+    "3f5d34a",
+    "f4c64d7",
+    "2c764b2",
+    "91a1b8b"
+   ],
+   "refs": [
+    "sql/292",
+    "sql/294",
+    "sql/257"
+   ]
+  },
   {
    "no": 384,
    "build": "20261206-114209",
@@ -5958,18 +5987,12 @@
  ],
  "pending": {
   "notes": [
-   "Sale Bill of an order: a piece scanned before the order is chosen is also asked about when the order is chosen",
-   "Customer orders: an Order Settlement print shows the weight ordered and delivered, the bill on the delivered weight, the advance received and the balance to pay or the excess",
-   "Sale Bill of an order: a scanned piece asks which order item it is for, so it is billed at the order's booked rate",
-   "Sale Bill of an order: the owner's logins can type the booked rate and the sale rate of the extra grams separately",
-   "Order bills: money left over after the bill can be kept on the customer's account or refunded at once by cash or bank",
-   "Not in stock: a new window lists every item typed by hand on a Sale Bill with its bill, customer, weight and amount — waiting for a label, settled, back in stock or taken out — with Excel and PDF",
-   "Not in stock: when the real piece is labeled, scanning its label settles the typed item — the label leaves stock on the same bill and its cost is booked to that bill",
-   "Not in stock: a settlement can be undone, a typed item back in stock with no piece in the shop can be taken out of stock, and a bill with a settled item is cancelled or edited only after its settlement is undone"
+   "Orders & Repairs: an order back from hallmarking shows as Hallmarked with its Hallmark step ticked; hallmarking is offered again only after rework",
+   "Orders & Repairs: a hallmarked order's window says what comes next — label the piece For customer order, or use Keep for this order on the order",
+   "Orders & Repairs: after hallmarking, an order shows its karigar again instead of the hallmark centre",
+   "Orders & Repairs: an order or repair open before tracking started shows its own booking date on its steps",
+   "Orders & Repairs: on a shop's screen, a booked order says that Head Office gives it to the karigar"
   ],
-  "commits": [
-   "3f5d34a",
-   "f4c64d7"
-  ]
+  "commits": []
  }
 }
