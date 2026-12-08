@@ -1,16 +1,40 @@
 {
- "generated": "2026-12-06T11:39:28Z",
+ "generated": "2026-12-06T12:06:53Z",
  "source": {
-  "head": "201625a",
-  "commits": 472
+  "head": "f4c64d7",
+  "commits": 477
  },
  "site": {
-  "deploys": 398,
-  "builds": 383,
+  "deploys": 399,
+  "builds": 384,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-06T09:30:57Z"
+  "latest": "2026-12-06T11:53:50Z"
  },
  "builds": [
+  {
+   "no": 384,
+   "build": "20261206-114209",
+   "built": "2026-12-06T11:42:09Z",
+   "published": "2026-12-06T11:53:50Z",
+   "republished": [],
+   "notes": [
+    "Sale Bill: a Ref box — where the customer came from — must be filled in before saving; a customer with an earlier bill comes filled in as Old customer",
+    "Sale Bill: a Customer reference or a Staff reference records who referred the customer",
+    "Sale bill page: the bill's Ref is shown and can be changed",
+    "CRM: the customer card, the customer list and a Ref filter show where each customer came from; the owner keeps the Ref list under Settings",
+    "CRM Insights: bills, sales and new customers by Ref, and who referred the most customers"
+   ],
+   "commits": [
+    "8e8e64c",
+    "201625a",
+    "a3a4d61",
+    "885bd26"
+   ],
+   "refs": [
+    "sql/292",
+    "sql/293"
+   ]
+  },
   {
    "no": 383,
    "build": "20261206-082225",
@@ -5934,14 +5958,18 @@
  ],
  "pending": {
   "notes": [
-   "Sale Bill: a Ref box — where the customer came from — must be filled in before the bill is saved; a customer with an earlier bill comes filled in as Old customer",
-   "Sale Bill: a Customer reference or a Staff reference records who referred the customer",
-   "Sale bill page: the bill's Ref is shown and can be changed",
-   "CRM: the customer card, the customer list and a Ref filter show where each customer came from; the owner keeps the Ref list under Settings",
-   "CRM Insights: bills, sales and new customers by Ref, and who referred the most customers"
+   "Sale Bill of an order: a piece scanned before the order is chosen is also asked about when the order is chosen",
+   "Customer orders: an Order Settlement print shows the weight ordered and delivered, the bill on the delivered weight, the advance received and the balance to pay or the excess",
+   "Sale Bill of an order: a scanned piece asks which order item it is for, so it is billed at the order's booked rate",
+   "Sale Bill of an order: the owner's logins can type the booked rate and the sale rate of the extra grams separately",
+   "Order bills: money left over after the bill can be kept on the customer's account or refunded at once by cash or bank",
+   "Not in stock: a new window lists every item typed by hand on a Sale Bill with its bill, customer, weight and amount — waiting for a label, settled, back in stock or taken out — with Excel and PDF",
+   "Not in stock: when the real piece is labeled, scanning its label settles the typed item — the label leaves stock on the same bill and its cost is booked to that bill",
+   "Not in stock: a settlement can be undone, a typed item back in stock with no piece in the shop can be taken out of stock, and a bill with a settled item is cancelled or edited only after its settlement is undone"
   ],
   "commits": [
-   "201625a"
+   "3f5d34a",
+   "f4c64d7"
   ]
  }
 }
