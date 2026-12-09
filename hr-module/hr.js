@@ -4,6 +4,13 @@
   "use strict";
   const C = window.HRCore;
   let state = null, version = 0, busy = false;
+  // r314 (9 Dec 2026, "ithe date select karta aali pahije"): the board shows any earlier day — the counts, the employee tiles and an
+  // employee's window follow the chosen date; null = today (moves on by itself with the clock). Choosing a day saves nothing.
+  let viewDay = null;
+  const okDay = iso => C.validDate(String(iso || "")) && iso >= "2000-01-01";
+  const boardDay = () => { const t = C.today(); return viewDay && viewDay < t ? viewDay : t; };
+  const shiftDay = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const dayName = (on, today) => on === today ? "Today · " + C.weekday(on) : on === shiftDay(today, -1) ? "Yesterday · " + C.weekday(on) : C.weekday(on);
 
   const clone = v => JSON.parse(JSON.stringify(v));
   const initials = name => String(name || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
@@ -17,9 +24,9 @@
       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${attrs}></label>`;
   const picker = (key, label, values, value) =>
     `<label for="f-${key}">${label}<select class="input" id="f-${key}" name="${key}">${option(values, value)}</select></label>`;
-  const punchNote = row => row?.checkIn
+  const punchNote = (row, past = false) => row?.checkIn
     ? `In ${clockTime(row.checkIn)} · Out ${clockTime(row.checkOut)}${row.source ? " · " + row.source : ""}`
-    : row?.source ? row.source : "No punch recorded today";
+    : row?.source ? row.source : past ? "No punch recorded" : "No punch recorded today";
   const newEmployee = () => ({
     birthday: "", anniversary: "", familyName: "", familyMobile: "", familyRelation: "", id: crypto.randomUUID(), name: "", designation: "", branch: C.branches[0], email: "", mobile: "",
     joined: C.today(), active: true, salary: "", leaveAllowance: 24,
@@ -83,26 +90,25 @@
   }
 
   function render() {
-    const on = C.today();
+    // the warnings are about today (insurance, leave balance, missed punch-outs); the board below follows the chosen day
+    const today = C.today(), on = boardDay();
     const active = state.employees.filter(e => e.active), archived = state.employees.filter(e => !e.active);
     const warnings = [];
     for (const e of active) {
       for (const [key, label] of [["health", "health insurance"], ["accident", "accident insurance"]]) {
-        const s = C.policyStatus(e[key], on);
+        const s = C.policyStatus(e[key], today);
         if (s !== "Active") warnings.push(`${e.name} · ${label}: ${s.toLowerCase()}${e[key]?.expiry ? " (" + dmy(e[key].expiry) + ")" : ""}.`);
       }
-      if (C.leave(state, e, on.slice(0, 4)).remaining < 0) warnings.push(`${e.name} · paid leave has gone past the earned balance.`);
+      if (C.leave(state, e, today.slice(0, 4)).remaining < 0) warnings.push(`${e.name} · paid leave has gone past the earned balance.`);
       if (!e.email) warnings.push(`${e.name} · no TatGold login linked, so they cannot punch attendance themselves.`);
-      const missed = state.attendance.filter(a => a.employeeId === e.id && a.checkIn && !a.checkOut && !a.reviewedAt && a.date < on);
+      const missed = state.attendance.filter(a => a.employeeId === e.id && a.checkIn && !a.checkOut && !a.reviewedAt && a.date < today);
       if (missed.length) warnings.push(`${e.name} · ${missed.length} day${missed.length === 1 ? "" : "s"} punched in but never out. Review before payroll.`);
     }
     const records = state.payroll.slice().sort((a, b) => b.month.localeCompare(a.month));
-    const byBranch = {};
-    for (const e of active) (byBranch[e.branch || "Unassigned"] ||= []).push(e);
 
     $("#main").innerHTML = `
       <div class="heading"><div><h2>HR</h2>
-        <div class="dim">${active.length} active ${active.length === 1 ? "employee" : "employees"} · ${dmy(on)} · Admin only</div></div>
+        <div class="dim" id="hr-head-line">${esc(headLine(active, on))}</div></div>
         <button class="btn ghost sm" id="hr-refresh" type="button">Refresh</button></div>
 
       <div class="actions">
@@ -112,9 +118,19 @@
         <button class="btn ghost" id="hr-ask" type="button">Ask HR</button>
       </div>
 
-      ${active.length ? attendanceSummary(active, on) + Object.keys(byBranch).sort().map(branch => `
-        <h4>${esc(branch)} · ${byBranch[branch].length}</h4>
-        <div class="employee-kpi-grid">${byBranch[branch].map(e => card(e, on)).join("")}</div>`).join("")
+      ${active.length ? `<div class="emp-summary" id="hr-summary" data-hr-board-summary>
+          <span class="emp-sum-chips" id="hr-sum-chips"></span>
+          <span class="hr-day" id="hr-day-box" role="group" aria-label="Attendance date" data-hr-day>
+            <button class="hr-day-step" id="hr-day-prev" type="button" aria-label="Previous day" title="Previous day">‹</button>
+            <label class="hr-day-pick" for="hr-day" title="Choose a date">
+              <span class="hr-day-label"><span class="hr-day-name" id="hr-day-name"></span><b class="hr-day-text" id="hr-day-text">${esc(dmy(on))}</b></span>
+              <svg class="hr-day-cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input class="hr-day-input" id="hr-day" type="date" value="${esc(on)}" min="2000-01-01" max="${esc(today)}" required
+                aria-label="Show the attendance of" autocomplete="off"></label>
+            <button class="hr-day-step" id="hr-day-next" type="button" aria-label="Next day" title="Next day">›</button>
+            <button class="hr-day-today" id="hr-day-today" type="button" hidden>Today</button>
+          </span></div>
+        <div id="hr-groups"></div>`
       : `<div class="panel"><h3>Start with your team</h3>
           <p class="dim">Add each employee once — salary, weekly off, shift, PF and insurance. Link their TatGold username so they can punch attendance from their own phone.</p>
           <button class="btn" id="hr-first" type="button">Add the first employee</button></div>`}
@@ -138,7 +154,7 @@
     $("#hr-refresh").onclick = () => go("hr");
     $("#hr-add").onclick = () => employeeForm();
     $("#hr-first")?.addEventListener("click", () => employeeForm());
-    $("#hr-attendance").onclick = () => attendanceForm();
+    $("#hr-attendance").onclick = () => attendanceForm(boardDay());   // opens on the day the board shows
     $("#hr-payroll").onclick = () => payrollForm();
     $("#hr-ask").onclick = askForm;
     document.querySelectorAll("[data-edit]").forEach(b => { b.onclick = () => employeeForm(b.dataset.edit); });
@@ -146,38 +162,96 @@
     document.querySelectorAll("[data-docs]").forEach(b => { b.onclick = () => documentsForm(b.dataset.docs); });
     document.querySelectorAll("[data-photo]").forEach(b => { b.onclick = () => PunchPhotos.view(b.dataset.photo, b.dataset.photoTitle); });
     document.querySelectorAll("[data-pay]").forEach(b => { b.onclick = () => payrollReview(b.dataset.pay); });
-    document.querySelectorAll('[data-employee]').forEach(b=>{b.onclick=()=>{
-      const e=findEmployee(b.dataset.employee);const el=dialog(e.name,fullCard(e,C.today()));
-      el.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>{el.close();employeeForm(e.id)});
-      el.querySelectorAll('[data-report]').forEach(x=>x.onclick=()=>{el.close();employeeReport(e.id)});
-      el.querySelectorAll('[data-docs]').forEach(x=>x.onclick=()=>{el.close();documentsForm(e.id)});
-      el.querySelectorAll('[data-photo]').forEach(x=>x.onclick=()=>PunchPhotos.view(x.dataset.photo,x.dataset.photoTitle));
-    }});
+    wireDay();
+    drawBoard();
     loadLeavePanel();
   }
 
-  // Today's mark for the employee tiles: green = in on time, yellow = came late / half day, red = not in,
+  const headLine = (active, on) => `${active.length} active ${active.length === 1 ? "employee" : "employees"} · ${dmy(on)} · Admin only`;
+
+  // The day box: ‹ previous day · the date (a calendar on click) · next day › · Today. Wired once per render; choosing a day redraws
+  // only the counts and the tiles, so the date box itself is never replaced while someone is typing in it. The date is shown as
+  // text (dd/mm/yyyy); the browser's own date box lies over it, unseen, and opens the calendar — iPad, Mac and Windows alike.
+  function wireDay() {
+    const input = $("#hr-day");
+    if (!input) return;
+    const show = (iso, focus) => {
+      if (!okDay(iso)) return;
+      viewDay = iso < C.today() ? iso : null;
+      drawBoard();
+      if (!focus) return;   // a date chosen in the box: the focus stays there (focusing a date box again opens the iPad's picker)
+      const el = $(focus);
+      (el && !el.disabled && !el.hidden ? el : $("#hr-day-prev"))?.focus();
+    };
+    // a click anywhere on the date opens the calendar (Chrome otherwise opens it only from its small calendar icon)
+    input.addEventListener("click", () => { try { input.showPicker?.(); } catch { /* an older browser: the box still takes typing */ } });
+    input.addEventListener("change", () => show(input.value));
+    input.addEventListener("blur", () => { if (input.value !== boardDay()) input.value = boardDay(); });   // a half-typed or later date goes back
+    $("#hr-day-prev").onclick = () => show(shiftDay(boardDay(), -1), "#hr-day-prev");
+    $("#hr-day-next").onclick = () => show(shiftDay(boardDay(), 1), "#hr-day-next");
+    $("#hr-day-today").onclick = () => show(C.today(), "#hr-day-prev");
+  }
+
+  function drawBoard() {
+    const chips = $("#hr-sum-chips"), groups = $("#hr-groups");
+    if (!chips || !groups) return;
+    const today = C.today(), on = boardDay(), past = on < today;
+    const active = state.employees.filter(e => e.active);
+    const counts = { present: 0, late: 0, absent: 0, off: 0 };
+    active.forEach(e => { counts[todayMark(e, on).tone]++; });
+    const chip = (tone, label) => `<span class="emp-sum emp-sum-${tone}"><i></i>${counts[tone]} ${label}</span>`;
+    chips.innerHTML = chip("present", "present") + chip("late", "late") + chip("absent", past ? "absent" : "not in") + chip("off", "off / leave");
+    const byBranch = {};
+    for (const e of active) (byBranch[e.branch || "Unassigned"] ||= []).push(e);
+    groups.innerHTML = Object.keys(byBranch).sort().map(branch => `
+        <h4>${esc(branch)} · ${byBranch[branch].length}</h4>
+        <div class="employee-kpi-grid">${byBranch[branch].map(e => card(e, on, today)).join("")}</div>`).join("");
+    groups.querySelectorAll("[data-employee]").forEach(b => { b.onclick = () => employeeWindow(b.dataset.employee); });
+
+    const input = $("#hr-day");
+    if (input.value !== on && document.activeElement !== input) input.value = on;
+    input.max = today;
+    $("#hr-day-name").textContent = dayName(on, today);
+    $("#hr-day-text").textContent = dmy(on);   // shown as dd/mm/yyyy like every date here, whatever date format the browser uses
+    $("#hr-day-next").disabled = !past;
+    $("#hr-day-today").hidden = !past;
+    $("#hr-day-box").classList.toggle("is-past", past);
+    $("#hr-summary").setAttribute("aria-label", past ? dmy(on) + " at a glance" : "Today at a glance");
+    $("#hr-head-line").textContent = headLine(active, on);
+  }
+
+  function employeeWindow(id) {
+    const e = findEmployee(id), today = C.today(), on = boardDay();
+    const el = dialog(on < today ? e.name + " · " + dmy(on) : e.name, fullCard(e, on, today));
+    el.querySelectorAll('[data-edit]').forEach(x => x.onclick = () => { el.close(); employeeForm(e.id); });
+    el.querySelectorAll('[data-report]').forEach(x => x.onclick = () => { el.close(); employeeReport(e.id); });
+    el.querySelectorAll('[data-docs]').forEach(x => x.onclick = () => { el.close(); documentsForm(e.id); });
+    el.querySelectorAll('[data-photo]').forEach(x => x.onclick = () => PunchPhotos.view(x.dataset.photo, x.dataset.photoTitle));
+  }
+
+  // A day's mark for the employee tiles: green = in on time, yellow = came late / half day, red = not in (absent on a past day),
   // grey = weekly off, leave or not yet joined. Uses the same shift + grace rules as the punch itself.
   function todayMark(e, on) {
+    const past = on < C.today();
     if (e.joined > on) return { tone: "off", label: "Not joined", detail: "Joins " + dmy(e.joined) };
     const row = state.attendance.find(a => a.employeeId === e.id && a.date === on);
     const marked = row?.status || "Not marked", rules = C.rulesFor(e);
     const inTime = row?.checkIn ? C.istTime(row.checkIn) : null, outTime = row?.checkOut ? C.istTime(row.checkOut) : null;
-    if (["Paid leave", "Sick leave", "Unpaid leave"].includes(marked)) return { tone: "off", label: marked, detail: "On leave today" };
+    if (["Paid leave", "Sick leave", "Unpaid leave"].includes(marked)) return { tone: "off", label: marked, detail: past ? "On leave" : "On leave today" };
     if (marked === "Holiday / weekly off" || (!inTime && C.weekday(on) === rules.weeklyOff)) return { tone: "off", label: "Weekly off", detail: rules.weeklyOff + " off" };
     if (inTime) {
       const late = (C.mins(inTime) ?? 0) - (C.mins(rules.shiftIn) ?? 0);
-      const punched = "In " + inTime + (outTime ? " · Out " + outTime : "");
+      const punched = "In " + inTime + (outTime ? " · Out " + outTime : past ? " · no punch out" : "");
       if (marked === "Half day") return { tone: "late", label: "Half day", detail: punched };
       if (row?.lateMark === true || late > rules.lateGrace) return { tone: "late", label: "Late " + late + " min", detail: punched + " · shift " + rules.shiftIn };
       return { tone: "present", label: "Present", detail: punched + (late > 0 ? " · " + late + " min within grace" : " · on time") };
     }
     if (marked === "Present") return { tone: "present", label: "Present", detail: "Marked by admin" };
     if (marked === "Half day") return { tone: "late", label: "Half day", detail: "Marked by admin" };
-    return { tone: "absent", label: marked === "Absent" ? "Absent" : "Not in", detail: "No punch today · shift " + rules.shiftIn };
+    return { tone: "absent", label: marked === "Absent" || past ? "Absent" : "Not in", detail: (past ? "No punch" : "No punch today") + " · shift " + rules.shiftIn };
   }
-  function card(e,on) {
-    const m = todayMark(e, on), l = C.leave(state, e, on.slice(0, 4));
+  function card(e, on, today = C.today()) {
+    const m = todayMark(e, on), l = C.leave(state, e, today.slice(0, 4));   // the leave balance is always today's
     return `<button type="button" class="emp emp-${m.tone}" data-employee="${esc(e.id)}" title="${esc(m.detail)}">
       <span class="emp-avatar"><span class="avatar">${esc(initials(e.name))}</span><i class="emp-dot" aria-hidden="true"></i></span>
       <span class="emp-body"><strong>${esc(e.name)}</strong><small>${esc(e.designation || "Employee")} · ${esc(e.branch || "")}</small></span>
@@ -185,18 +259,14 @@
       <span class="emp-leaves" title="Earned leave left this year">${l.remaining}<small>leaves</small></span>
     </button>`;
   }
-  function attendanceSummary(active, on) {
-    const counts = { present: 0, late: 0, absent: 0, off: 0 };
-    active.forEach(e => { counts[todayMark(e, on).tone]++; });
-    const chip = (tone, label) => `<span class="emp-sum emp-sum-${tone}"><i></i>${counts[tone]} ${label}</span>`;
-    return `<div class="emp-summary" aria-label="Today at a glance">${chip("present", "present")}${chip("late", "late")}${chip("absent", "not in")}${chip("off", "off / leave")}<span class="emp-sum-date">${dmy(on)}</span></div>`;
-  }
-  function fullCard(e, on) {
-    const l = C.leave(state, e, on.slice(0, 4));
+  // An employee's window: that day's attendance (on = the board's day) with the facts of today (salary, leave, insurance, KYC).
+  function fullCard(e, on, today = C.today()) {
+    const past = on < today;
+    const l = C.leave(state, e, today.slice(0, 4));
     const verified = C.docs.filter(d => e.documents?.[d]?.status === "Verified").length;
     const row = state.attendance.find(a => a.employeeId === e.id && a.date === on);
-    const todayStatus = e.joined > on ? "Not joined" : C.record(state, e.id, on);
-    const onDuty = !!row?.checkIn && !row?.checkOut;
+    const todayStatus = e.joined > on ? "Not joined" : past ? C.effectiveStatus(state, e, on, today) : C.record(state, e.id, on);
+    const onDuty = !past && !!row?.checkIn && !row?.checkOut;
     const rules = C.rulesFor(e);
     return `<article class="card">
       <div class="person">
@@ -207,17 +277,17 @@
       </div>
       <div class="facts">
         <div><span>Monthly salary</span><b>${e.salary ? amount(e.salary) : "Not set"}</b></div>
-        <div><span>Today</span><b>${onDuty ? "● " : ""}${esc(todayStatus)}</b></div>
+        <div><span>${past ? esc(dmy(on) + " · " + C.weekday(on)) : "Today"}</span><b>${onDuty ? "● " : ""}${esc(todayStatus)}</b></div>
         <div><span>Earned leave · carried forward</span><b>${l.remaining} left of ${l.allowance}</b></div>
         <div><span>Weekly off</span><b>${esc(rules.weeklyOff)}</b></div>
       </div>
-      <p class="punch-note">${esc(punchNote(row))}</p>
+      <p class="punch-note">${esc(punchNote(row, past))}</p>
       ${row?.checkIn ? `<div class="photo-links">${[[row.checkInPhoto, "In photo"], [row.checkOutPhoto, "Out photo"]]
         .filter(([p]) => p).map(([p, label]) => `<button class="btn ghost sm" type="button" data-photo="${esc(p)}"
           data-photo-title="${esc(e.name + " · " + label + " · " + dmy(on))}">${label}</button>`).join("")}</div>` : ""}
       <div class="line"><span class="dim">PF</span>${tag(e.pf?.status || "Not set")}</div>
-      <div class="line"><span class="dim">Health insurance</span>${tag(C.policyStatus(e.health, on))}</div>
-      <div class="line"><span class="dim">Personal accident</span>${tag(C.policyStatus(e.accident, on))}</div>
+      <div class="line"><span class="dim">Health insurance</span>${tag(C.policyStatus(e.health, today))}</div>
+      <div class="line"><span class="dim">Personal accident</span>${tag(C.policyStatus(e.accident, today))}</div>
       <div class="card-footer"><span class="dim">KYC ${verified} of ${C.docs.length} verified</span>
         <button class="btn ghost sm" type="button" data-docs="${esc(e.id)}">Documents</button></div>
     </article>`;
@@ -411,7 +481,7 @@
           const options = row?.checkIn ? C.statuses.filter(s => s !== "Not marked") : C.statuses;
           return `<div class="attendance-entry">
             <label><span class="attendance-person">${esc(e.name)}
-              <small>${esc(punchNote(row))}</small>
+              <small>${esc(punchNote(row, selected < C.today()))}</small>
               <small class="dim">Rule: ${esc(suggestion.status)} — ${esc(suggestion.note)}</small></span>
               <select class="input" aria-label="${esc(e.name)}" name="${esc(e.id)}">${option(options, C.record(state, e.id, selected))}</select></label>
             <div class="photo-links" style="margin-top:8px">${[[row?.checkInPhoto, "In photo"], [row?.checkOutPhoto, "Out photo"]]

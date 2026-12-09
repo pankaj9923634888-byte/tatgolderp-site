@@ -23,6 +23,25 @@ h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7C7C82;ma
 .emp-sum i{width:10px;height:10px;border-radius:50%;background:#94a3b8;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 .emp-sum-present i{background:#22c55e}.emp-sum-late i{background:#f59e0b}.emp-sum-absent i{background:#ef4444}.emp-sum-off i{background:#94a3b8}
 .emp-sum-date{margin-left:auto;font-size:12px;color:#7C7C82}
+.emp-sum-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* r314: the board's day — ‹ previous · the date (calendar on click) · next › · Today; amber while an earlier day is shown */
+.hr-day{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.hr-day [hidden]{display:none}
+.hr-day-pick{position:relative;display:inline-flex;align-items:center;gap:10px;padding:4px 12px 4px 14px;border:1px solid #e4e7ed;border-radius:999px;background:#fff;cursor:pointer;min-height:36px;color:#0B2F6B}
+.hr-day-pick:hover{border-color:#246bd3}
+.hr-day-pick:focus-within{outline:2px solid #246bd3;outline-offset:2px}
+.hr-day-label{display:inline-flex;align-items:baseline;gap:8px;min-width:0}
+.hr-day-name{font-size:12px;font-weight:600;color:#7C7C82;white-space:nowrap}
+.hr-day-text{font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.hr-day-cal{width:18px;height:18px;flex:0 0 auto}
+/* the browser's date box, unseen over the whole pill: a click or a tap opens its calendar (16px: no zoom on an iPad) */
+.hr-day-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px;box-sizing:border-box}
+.hr-day-step{width:36px;height:36px;flex:0 0 auto;display:grid;place-content:center;border-radius:50%;border:1px solid #e4e7ed;background:#fff;color:#0B2F6B;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.hr-day-step:hover:not([disabled]){border-color:#246bd3;color:#246bd3}
+.hr-day-step[disabled]{opacity:.35;cursor:default}
+.hr-day-today{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid #246bd3;background:#246bd3;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.hr-day.is-past .hr-day-pick{background:#fef3c7;border-color:#f59e0b}
+.hr-day.is-past .hr-day-name{color:#92400e}
 
 /* ---------- employee tiles: one slim row each, colour = today's attendance ---------- */
 .employee-kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-bottom:14px}
@@ -58,6 +77,9 @@ h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7C7C82;ma
   .emp-status{max-width:44%}.emp-status small{display:none}
   .emp-leaves{display:none}
   .emp-summary{gap:6px}.emp-sum{font-size:12px;padding:5px 10px}.emp-sum-date{width:100%;margin-left:0}
+  .emp-sum-chips{gap:6px}.hr-day{width:100%;margin-left:0}
+  .hr-day-pick{flex:1 1 auto;min-width:0;justify-content:space-between;padding:3px 12px;border-radius:14px}
+  .hr-day-label{flex-direction:column;align-items:flex-start;gap:0}.hr-day-name{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .panel{padding:12px}
   dialog{width:100%;max-height:92dvh;border-radius:16px}
 }

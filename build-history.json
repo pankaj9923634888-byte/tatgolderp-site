@@ -1,16 +1,51 @@
 {
- "generated": "2026-12-08T18:19:59Z",
+ "generated": "2026-12-09T02:30:52Z",
  "source": {
-  "head": "743e635",
-  "commits": 481
+  "head": "0e64149",
+  "commits": 483
  },
  "site": {
-  "deploys": 401,
-  "builds": 386,
+  "deploys": 403,
+  "builds": 388,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-08T17:36:34Z"
+  "latest": "2026-12-09T01:45:40Z"
  },
  "builds": [
+  {
+   "no": 388,
+   "build": "20261208-182040",
+   "built": "2026-12-08T18:20:40Z",
+   "published": "2026-12-09T01:45:40Z",
+   "republished": [],
+   "notes": [
+    "Manager Desk: a new Order Movement card and view show where every customer order is — not placed yet, in making, made, at hallmarking, hallmarked, on the way to the shop, ready or delivered — late orders first, with Excel and PDF",
+    "Manager Desk: an order's window shows its journey step by step, a Call customer button and the order's WhatsApp messages; managers can now send those messages",
+    "Orders & Repairs, My Tasks and Late work: manager logins no longer see the karigar's, supplier's or hallmark centre's name — a piece with the karigar reads In making",
+    "Orders & Repairs: giving a piece to the karigar is done by Head Office and the owner; a manager's screen no longer offers that step"
+   ],
+   "commits": [
+    "0e64149"
+   ],
+   "refs": []
+  },
+  {
+   "no": 387,
+   "build": "20261208-181156",
+   "built": "2026-12-08T18:11:56Z",
+   "published": "2026-12-09T01:25:24Z",
+   "republished": [],
+   "notes": [
+    "Labeling: the For customer order box on a piece is a search — type the order number, the customer's name, the mobile or the item",
+    "Orders & Repairs: a hallmarked order's note points to the Pieces button on Orders for keeping a piece that already has a label"
+   ],
+   "commits": [
+    "743e635",
+    "69ee730"
+   ],
+   "refs": [
+    "sql/296"
+   ]
+  },
   {
    "no": 386,
    "build": "20261208-171702",
@@ -6007,15 +6042,8 @@
  ],
  "pending": {
   "notes": [
-   "Labeling: the For customer order box on a piece is a search — type the order number, the customer's name, the mobile or the item",
-   "Orders & Repairs: a hallmarked order's note points to the Pieces button on Orders for keeping a piece that already has a label",
-   "Manager Desk: a new Order Movement card and view show where every customer order is — not placed yet, in making, made, at hallmarking, hallmarked, on the way to the shop, ready or delivered — late orders first, with Excel and PDF",
-   "Manager Desk: an order's window shows its journey step by step, a Call customer button and the order's WhatsApp messages; managers can now send those messages",
-   "Orders & Repairs, My Tasks and Late work: manager logins no longer see the karigar's, supplier's or hallmark centre's name — a piece with the karigar reads In making",
-   "Orders & Repairs: giving a piece to the karigar is done by Head Office and the owner; a manager's screen no longer offers that step"
+   "HR: choose a date on the HR screen to see that day's attendance — the counts, the staff tiles and each employee's window follow the date"
   ],
-  "commits": [
-   "743e635"
-  ]
+  "commits": []
  }
 }
