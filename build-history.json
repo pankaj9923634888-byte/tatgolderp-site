@@ -1,16 +1,36 @@
 {
- "generated": "2026-12-08T17:11:49Z",
+ "generated": "2026-12-08T18:11:45Z",
  "source": {
-  "head": "91a1b8b",
-  "commits": 479
+  "head": "243bc48",
+  "commits": 480
  },
  "site": {
-  "deploys": 400,
-  "builds": 385,
+  "deploys": 401,
+  "builds": 386,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-08T09:04:35Z"
+  "latest": "2026-12-08T17:36:34Z"
  },
  "builds": [
+  {
+   "no": 386,
+   "build": "20261208-171702",
+   "built": "2026-12-08T17:17:02Z",
+   "published": "2026-12-08T17:36:34Z",
+   "republished": [],
+   "notes": [
+    "Orders & Repairs: an order back from hallmarking shows as Hallmarked with its Hallmark step ticked; hallmarking is offered again only after rework",
+    "Orders & Repairs: a hallmarked order's window says what comes next — label the piece For customer order, or use Keep for this order on the order",
+    "Orders & Repairs: after hallmarking, an order shows its karigar again instead of the hallmark centre",
+    "Orders & Repairs: an order or repair open before tracking started shows its own booking date on its steps",
+    "Orders & Repairs: on a shop's screen, a booked order says that Head Office gives it to the karigar"
+   ],
+   "commits": [
+    "243bc48"
+   ],
+   "refs": [
+    "sql/295"
+   ]
+  },
   {
    "no": 385,
    "build": "20261208-083847",
@@ -5987,11 +6007,8 @@
  ],
  "pending": {
   "notes": [
-   "Orders & Repairs: an order back from hallmarking shows as Hallmarked with its Hallmark step ticked; hallmarking is offered again only after rework",
-   "Orders & Repairs: a hallmarked order's window says what comes next — label the piece For customer order, or use Keep for this order on the order",
-   "Orders & Repairs: after hallmarking, an order shows its karigar again instead of the hallmark centre",
-   "Orders & Repairs: an order or repair open before tracking started shows its own booking date on its steps",
-   "Orders & Repairs: on a shop's screen, a booked order says that Head Office gives it to the karigar"
+   "Labeling: the For customer order box on a piece is a search — type the order number, the customer's name, the mobile or the item",
+   "Orders & Repairs: a hallmarked order's note points to the Pieces button on Orders for keeping a piece that already has a label"
   ],
   "commits": []
  }
