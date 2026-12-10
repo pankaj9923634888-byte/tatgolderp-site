@@ -1,16 +1,36 @@
 {
- "generated": "2026-12-10T10:20:08Z",
+ "generated": "2026-12-10T18:22:27Z",
  "source": {
-  "head": "5e9a6fc",
-  "commits": 484
+  "head": "8bd7f10",
+  "commits": 485
  },
  "site": {
-  "deploys": 404,
-  "builds": 389,
+  "deploys": 405,
+  "builds": 390,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-09T02:38:09Z"
+  "latest": "2026-12-10T17:47:00Z"
  },
  "builds": [
+  {
+   "no": 390,
+   "build": "20261210-102058",
+   "built": "2026-12-10T10:20:58Z",
+   "published": "2026-12-10T17:47:00Z",
+   "republished": [],
+   "notes": [
+    "VIP Card: the Loyalty window is now VIP Card, with an Overview of KPIs — active members, VIP sales and their share of all sales, discount given, points, renewals due, qualifying customers and WhatsApp messages — and a 12-month chart",
+    "VIP Card: each member's card shows the points statement, history and messages; give a gift for points, renew the card, put a new number on a lost card, block, and download the statement PDF",
+    "VIP Card: automatic WhatsApp messages in English or Marathi — welcome, points after each bill, expiry reminders 30 and 7 days before, renewed, gift given, birthday and anniversary wishes — each goes once WhatsApp approves its text",
+    "VIP Card: Renewals, Gifts, Qualifying customers (link a card or send an invitation) and Settings (rules, message switches, reminder days, gift list); the owner's phone is told when a bill takes a customer over the VIP line",
+    "Sale Bill: the chosen customer's VIP card is offered with one press, and a saved bill notes when a customer without a card now qualifies"
+   ],
+   "commits": [
+    "8bd7f10"
+   ],
+   "refs": [
+    "sql/297"
+   ]
+  },
   {
    "no": 389,
    "build": "20261209-023058",
@@ -6056,11 +6076,8 @@
  ],
  "pending": {
   "notes": [
-   "VIP Card: the Loyalty window is now VIP Card, with an Overview of KPIs — active members, VIP sales and their share of all sales, discount given, points, renewals due, qualifying customers and WhatsApp messages — and a 12-month chart",
-   "VIP Card: each member's card shows the points statement, history and messages; give a gift for points, renew the card, put a new number on a lost card, block, and download the statement PDF",
-   "VIP Card: automatic WhatsApp messages in English or Marathi — welcome, points after each bill, expiry reminders 30 and 7 days before, renewed, gift given, birthday and anniversary wishes — each goes once WhatsApp approves its text",
-   "VIP Card: Renewals, Gifts, Qualifying customers (link a card or send an invitation) and Settings (rules, message switches, reminder days, gift list); the owner's phone is told when a bill takes a customer over the VIP line",
-   "Sale Bill: the chosen customer's VIP card is offered with one press, and a saved bill notes when a customer without a card now qualifies"
+   "Manager Desk: a VIP Card tile — active members, cards to renew, customers who qualify now, birthdays and anniversaries of the week, and the month's VIP sales of A & D Ozar; it opens the VIP Card screen",
+   "VIP Card: the managers work on it too — link a card, give a gift, renew, put a new number, block and send a message; Settings (the rules, message switches and gift list) stays with the owner logins"
   ],
   "commits": []
  }
