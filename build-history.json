@@ -1,16 +1,30 @@
 {
- "generated": "2026-12-09T02:30:52Z",
+ "generated": "2026-12-10T10:20:08Z",
  "source": {
-  "head": "0e64149",
-  "commits": 483
+  "head": "5e9a6fc",
+  "commits": 484
  },
  "site": {
-  "deploys": 403,
-  "builds": 388,
+  "deploys": 404,
+  "builds": 389,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-09T01:45:40Z"
+  "latest": "2026-12-09T02:38:09Z"
  },
  "builds": [
+  {
+   "no": 389,
+   "build": "20261209-023058",
+   "built": "2026-12-09T02:30:58Z",
+   "published": "2026-12-09T02:38:09Z",
+   "republished": [],
+   "notes": [
+    "HR: choose a date on the HR screen to see that day's attendance — the counts, the staff tiles and each employee's window follow the date"
+   ],
+   "commits": [
+    "5e9a6fc"
+   ],
+   "refs": []
+  },
   {
    "no": 388,
    "build": "20261208-182040",
@@ -6042,7 +6056,11 @@
  ],
  "pending": {
   "notes": [
-   "HR: choose a date on the HR screen to see that day's attendance — the counts, the staff tiles and each employee's window follow the date"
+   "VIP Card: the Loyalty window is now VIP Card, with an Overview of KPIs — active members, VIP sales and their share of all sales, discount given, points, renewals due, qualifying customers and WhatsApp messages — and a 12-month chart",
+   "VIP Card: each member's card shows the points statement, history and messages; give a gift for points, renew the card, put a new number on a lost card, block, and download the statement PDF",
+   "VIP Card: automatic WhatsApp messages in English or Marathi — welcome, points after each bill, expiry reminders 30 and 7 days before, renewed, gift given, birthday and anniversary wishes — each goes once WhatsApp approves its text",
+   "VIP Card: Renewals, Gifts, Qualifying customers (link a card or send an invitation) and Settings (rules, message switches, reminder days, gift list); the owner's phone is told when a bill takes a customer over the VIP line",
+   "Sale Bill: the chosen customer's VIP card is offered with one press, and a saved bill notes when a customer without a card now qualifies"
   ],
   "commits": []
  }
