@@ -1,16 +1,33 @@
 {
- "generated": "2026-12-10T18:22:27Z",
+ "generated": "2026-12-11T01:05:15Z",
  "source": {
-  "head": "8bd7f10",
-  "commits": 485
+  "head": "99917d4",
+  "commits": 490
  },
  "site": {
-  "deploys": 405,
-  "builds": 390,
+  "deploys": 406,
+  "builds": 391,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-10T17:47:00Z"
+  "latest": "2026-12-10T18:41:58Z"
  },
  "builds": [
+  {
+   "no": 391,
+   "build": "20261210-182259",
+   "built": "2026-12-10T18:22:59Z",
+   "published": "2026-12-10T18:41:58Z",
+   "republished": [],
+   "notes": [
+    "Manager Desk: a VIP Card tile — active members, cards to renew, customers who qualify now, birthdays and anniversaries of the week, and the month's VIP sales of A & D Ozar; it opens the VIP Card screen",
+    "VIP Card: the managers work on it too — link a card, give a gift, renew, put a new number, block and send a message; Settings (the rules, message switches and gift list) stays with the owner logins"
+   ],
+   "commits": [
+    "3f4473b"
+   ],
+   "refs": [
+    "sql/298"
+   ]
+  },
   {
    "no": 390,
    "build": "20261210-102058",
@@ -6076,9 +6093,21 @@
  ],
  "pending": {
   "notes": [
-   "Manager Desk: a VIP Card tile — active members, cards to renew, customers who qualify now, birthdays and anniversaries of the week, and the month's VIP sales of A & D Ozar; it opens the VIP Card screen",
-   "VIP Card: the managers work on it too — link a card, give a gift, renew, put a new number, block and send a message; Settings (the rules, message switches and gift list) stays with the owner logins"
+   "Home (owner, pankaj): a VIP Card band under Orders & Repairs — members, cards to renew, customers who qualify now, birthdays and anniversaries of the week, and the month's VIP sales; it opens the VIP Card screen",
+   "VIP Card: only the chosen shops' bills count — VIP Card → Settings → Shops whose bills count; the ₹2 lakh line, the Qualifying list and the VIP sales figures leave the other shops' bills out",
+   "FMS: every flow of the FMS sheet now runs in the ERP — Parcel inward, Supplier payment, URD refining, Purchase, Salary and Hiring, each step on the right person's My Tasks",
+   "Parcel Inward: Head Office enters each parcel with the challan's weight; the purchase bill links itself, the lot, labels and stock transfer tick themselves, and the owner approves every purchase bill on the phone",
+   "Supplier payment: every Thursday the pay list is made from the vendor terms — due by the next Wednesday, overdue, and waiting for the pieces to reach a shop; the owner approves it, the cashier pays and the telecaller confirms",
+   "My Tasks: steps for Accounts, the cashier and HR (the cashier login included); Approvals: the owner's OKs — purchase bills, the pay list, the salary list, the supplier order and the second interview — each with the bill or list one tap away",
+   "FMS Processes: who is who for every role, a weekly or monthly process switched on or off, a new vacancy, and the supplier dues",
+   "Bills to PDF: a monthly mail to the CA — on the 1st of every month (day and time can be changed) the past month's bills ZIP, Sale Bills (RD) and customer sale bills with bills.csv, goes to the CA's e-mail by itself",
+   "Bills to PDF: Send now — the bills of any period to your own mailbox as a test, or to the CA; the list of mails shows what went, when, and what did not go and why"
   ],
-  "commits": []
+  "commits": [
+   "81a10a7",
+   "57b35e7",
+   "ff4fba5",
+   "99917d4"
+  ]
  }
 }
