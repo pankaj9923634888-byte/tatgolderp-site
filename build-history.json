@@ -1,16 +1,35 @@
 {
- "generated": "2026-12-22T17:58:39Z",
+ "generated": "2026-12-22T18:35:38Z",
  "source": {
-  "head": "0f4d1cd",
-  "commits": 491
+  "head": "5dd9cea",
+  "commits": 492
  },
  "site": {
-  "deploys": 407,
-  "builds": 392,
+  "deploys": 408,
+  "builds": 393,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-11T03:58:49Z"
+  "latest": "2026-12-22T18:24:22Z"
  },
  "builds": [
+  {
+   "no": 393,
+   "build": "20261222-175840",
+   "built": "2026-12-22T17:58:40Z",
+   "published": "2026-12-22T18:24:22Z",
+   "republished": [],
+   "notes": [
+    "Customer Schemes: a new window for Golden Sath, Golden Samruddhi, Prime Silver and Suvarna Sanchay, with KPIs for all schemes or one — money held, collection, late customers, maturity, scheme sales and benefit",
+    "Customer Schemes: open an account, take a deposit or instalment, print the receipt, and give the customer's statement as PDF or Excel; a late instalment moves the maturity date by the days it is late",
+    "Customer Schemes: receipts are verified by a second login; refunds and cancellations are for the owner only; call list, day closing, staff targets and scheme rules",
+    "Sale Bill: use the customer's scheme with one press — the scheme's grams or money and the making discount come on the bill, the discount only for the weight in the scheme"
+   ],
+   "commits": [
+    "5dd9cea"
+   ],
+   "refs": [
+    "sql/302"
+   ]
+  },
   {
    "no": 392,
    "build": "20261211-010820",
@@ -6123,10 +6142,7 @@
  ],
  "pending": {
   "notes": [
-   "Customer Schemes: a new window for Golden Sath, Golden Samruddhi, Prime Silver and Suvarna Sanchay, with KPIs for all schemes or one — money held, collection, late customers, maturity, scheme sales and benefit",
-   "Customer Schemes: open an account, take a deposit or instalment, print the receipt, and give the customer's statement as PDF or Excel; a late instalment moves the maturity date by the days it is late",
-   "Customer Schemes: receipts are verified by a second login; refunds and cancellations are for the owner only; call list, day closing, staff targets and scheme rules",
-   "Sale Bill: use the customer's scheme with one press — the scheme's grams or money and the making discount come on the bill, the discount only for the weight in the scheme"
+   "Customer Schemes: Receipts has a Take payment button — find the customer by name, mobile, account or card number and the payment form opens"
   ],
   "commits": []
  }
