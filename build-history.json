@@ -1,16 +1,46 @@
 {
- "generated": "2026-12-11T01:05:15Z",
+ "generated": "2026-12-22T17:58:39Z",
  "source": {
-  "head": "99917d4",
-  "commits": 490
+  "head": "0f4d1cd",
+  "commits": 491
  },
  "site": {
-  "deploys": 406,
-  "builds": 391,
+  "deploys": 407,
+  "builds": 392,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-10T18:41:58Z"
+  "latest": "2026-12-11T03:58:49Z"
  },
  "builds": [
+  {
+   "no": 392,
+   "build": "20261211-010820",
+   "built": "2026-12-11T01:08:20Z",
+   "published": "2026-12-11T03:58:49Z",
+   "republished": [],
+   "notes": [
+    "Home (owner, pankaj): a VIP Card band under Orders & Repairs — members, cards to renew, customers who qualify now, birthdays and anniversaries of the week, and the month's VIP sales; it opens the VIP Card screen",
+    "VIP Card: only the chosen shops' bills count — VIP Card → Settings → Shops whose bills count; the ₹2 lakh line, the Qualifying list and the VIP sales figures leave the other shops' bills out",
+    "FMS: every flow of the FMS sheet now runs in the ERP — Parcel inward, Supplier payment, URD refining, Purchase, Salary and Hiring, each step on the right person's My Tasks",
+    "Parcel Inward: Head Office enters each parcel with the challan's weight; the purchase bill links itself, the lot, labels and stock transfer tick themselves, and the owner approves every purchase bill on the phone",
+    "Supplier payment: every Thursday the pay list is made from the vendor terms — due by the next Wednesday, overdue, and waiting for the pieces to reach a shop; the owner approves it, the cashier pays and the telecaller confirms",
+    "My Tasks: steps for Accounts, the cashier and HR (the cashier login included); Approvals: the owner's OKs — purchase bills, the pay list, the salary list, the supplier order and the second interview — each with the bill or list one tap away",
+    "FMS Processes: who is who for every role, a weekly or monthly process switched on or off, a new vacancy, and the supplier dues",
+    "Bills to PDF: a monthly mail to the CA — on the 1st of every month (day and time can be changed) the past month's bills ZIP, Sale Bills (RD) and customer sale bills with bills.csv, goes to the CA's e-mail by itself",
+    "Bills to PDF: Send now — the bills of any period to your own mailbox as a test, or to the CA; the list of mails shows what went, when, and what did not go and why"
+   ],
+   "commits": [
+    "81a10a7",
+    "57b35e7",
+    "ff4fba5",
+    "99917d4",
+    "0f4d1cd"
+   ],
+   "refs": [
+    "sql/299",
+    "sql/301",
+    "sql/300"
+   ]
+  },
   {
    "no": 391,
    "build": "20261210-182259",
@@ -6093,21 +6123,11 @@
  ],
  "pending": {
   "notes": [
-   "Home (owner, pankaj): a VIP Card band under Orders & Repairs — members, cards to renew, customers who qualify now, birthdays and anniversaries of the week, and the month's VIP sales; it opens the VIP Card screen",
-   "VIP Card: only the chosen shops' bills count — VIP Card → Settings → Shops whose bills count; the ₹2 lakh line, the Qualifying list and the VIP sales figures leave the other shops' bills out",
-   "FMS: every flow of the FMS sheet now runs in the ERP — Parcel inward, Supplier payment, URD refining, Purchase, Salary and Hiring, each step on the right person's My Tasks",
-   "Parcel Inward: Head Office enters each parcel with the challan's weight; the purchase bill links itself, the lot, labels and stock transfer tick themselves, and the owner approves every purchase bill on the phone",
-   "Supplier payment: every Thursday the pay list is made from the vendor terms — due by the next Wednesday, overdue, and waiting for the pieces to reach a shop; the owner approves it, the cashier pays and the telecaller confirms",
-   "My Tasks: steps for Accounts, the cashier and HR (the cashier login included); Approvals: the owner's OKs — purchase bills, the pay list, the salary list, the supplier order and the second interview — each with the bill or list one tap away",
-   "FMS Processes: who is who for every role, a weekly or monthly process switched on or off, a new vacancy, and the supplier dues",
-   "Bills to PDF: a monthly mail to the CA — on the 1st of every month (day and time can be changed) the past month's bills ZIP, Sale Bills (RD) and customer sale bills with bills.csv, goes to the CA's e-mail by itself",
-   "Bills to PDF: Send now — the bills of any period to your own mailbox as a test, or to the CA; the list of mails shows what went, when, and what did not go and why"
+   "Customer Schemes: a new window for Golden Sath, Golden Samruddhi, Prime Silver and Suvarna Sanchay, with KPIs for all schemes or one — money held, collection, late customers, maturity, scheme sales and benefit",
+   "Customer Schemes: open an account, take a deposit or instalment, print the receipt, and give the customer's statement as PDF or Excel; a late instalment moves the maturity date by the days it is late",
+   "Customer Schemes: receipts are verified by a second login; refunds and cancellations are for the owner only; call list, day closing, staff targets and scheme rules",
+   "Sale Bill: use the customer's scheme with one press — the scheme's grams or money and the making discount come on the bill, the discount only for the weight in the scheme"
   ],
-  "commits": [
-   "81a10a7",
-   "57b35e7",
-   "ff4fba5",
-   "99917d4"
-  ]
+  "commits": []
  }
 }
