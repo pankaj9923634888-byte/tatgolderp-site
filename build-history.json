@@ -1,16 +1,33 @@
 {
- "generated": "2026-12-24T05:34:46Z",
+ "generated": "2026-12-24T06:29:20Z",
  "source": {
-  "head": "d872507",
-  "commits": 494
+  "head": "7245714",
+  "commits": 496
  },
  "site": {
-  "deploys": 409,
-  "builds": 394,
+  "deploys": 410,
+  "builds": 395,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-22T18:44:29Z"
+  "latest": "2026-12-24T06:03:54Z"
  },
  "builds": [
+  {
+   "no": 395,
+   "build": "20261224-053459",
+   "built": "2026-12-24T05:34:59Z",
+   "published": "2026-12-24T06:03:54Z",
+   "republished": [],
+   "notes": [
+    "Refinery Desk: a new Refinery report — choose the dates to see every pouch with its touch and expected fine, each melting with its Jama beside it, and how much more or less came in touch and grams",
+    "Refinery report: Print, PDF, Excel and a phone-size PDF on A4 with ruled tables",
+    "Refinery vouchers, Statement, Old gold book and URD Profit / Loss: tables now have lines between the columns as well as the rows"
+   ],
+   "commits": [
+    "d872507",
+    "159502c"
+   ],
+   "refs": []
+  },
   {
    "no": 394,
    "build": "20261222-183936",
@@ -6156,12 +6173,12 @@
  ],
  "pending": {
   "notes": [
-   "Refinery Desk: a new Refinery report — choose the dates to see every pouch with its touch and expected fine, each melting with its Jama beside it, and how much more or less came in touch and grams",
-   "Refinery report: Print, PDF, Excel and a phone-size PDF on A4 with ruled tables",
-   "Refinery vouchers, Statement, Old gold book and URD Profit / Loss: tables now have lines between the columns as well as the rows"
+   "Reports: every report table now has lines between its columns and rows — on the screen, in phone PDFs and in Excel files",
+   "Refinery report: choose one branch or all branches for the pouches and the old metal in hand",
+   "Refinery report: a melting compared at the touch typed on the Send, not at the customers' touch, is marked"
   ],
   "commits": [
-   "d872507"
+   "7245714"
   ]
  }
 }
