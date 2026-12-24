@@ -1,16 +1,33 @@
 {
- "generated": "2026-12-24T06:29:20Z",
+ "generated": "2026-12-24T17:18:21Z",
  "source": {
-  "head": "7245714",
-  "commits": 496
+  "head": "a43a486",
+  "commits": 498
  },
  "site": {
-  "deploys": 410,
-  "builds": 395,
+  "deploys": 411,
+  "builds": 396,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-24T06:03:54Z"
+  "latest": "2026-12-24T06:36:21Z"
  },
  "builds": [
+  {
+   "no": 396,
+   "build": "20261224-062930",
+   "built": "2026-12-24T06:29:30Z",
+   "published": "2026-12-24T06:36:21Z",
+   "republished": [],
+   "notes": [
+    "Reports: every report table now has lines between its columns and rows — on the screen, in phone PDFs and in Excel files",
+    "Refinery report: choose one branch or all branches for the pouches and the old metal in hand",
+    "Refinery report: a melting compared at the touch typed on the Send, not at the customers' touch, is marked"
+   ],
+   "commits": [
+    "7245714",
+    "6ee5225"
+   ],
+   "refs": []
+  },
   {
    "no": 395,
    "build": "20261224-053459",
@@ -6173,12 +6190,12 @@
  ],
  "pending": {
   "notes": [
-   "Reports: every report table now has lines between its columns and rows — on the screen, in phone PDFs and in Excel files",
-   "Refinery report: choose one branch or all branches for the pouches and the old metal in hand",
-   "Refinery report: a melting compared at the touch typed on the Send, not at the customers' touch, is marked"
+   "Refinery Desk: one Refinery report button in place of Refinery report, Old gold book, Statement and Register",
+   "Refinery report: a link to reprint or cancel a refinery voucher",
+   "Old gold book: opens from the Owner Dashboard's old gold card"
   ],
   "commits": [
-   "7245714"
+   "a43a486"
   ]
  }
 }
