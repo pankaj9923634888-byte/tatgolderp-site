@@ -1,16 +1,32 @@
 {
- "generated": "2026-12-24T17:50:44Z",
+ "generated": "2026-12-24T17:57:21Z",
  "source": {
-  "head": "1f34ed6",
-  "commits": 501
+  "head": "3988d22",
+  "commits": 503
  },
  "site": {
-  "deploys": 412,
-  "builds": 397,
+  "deploys": 413,
+  "builds": 398,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-24T17:23:22Z"
+  "latest": "2026-12-24T17:55:00Z"
  },
  "builds": [
+  {
+   "no": 398,
+   "build": "20261224-175101",
+   "built": "2026-12-24T17:51:01Z",
+   "published": "2026-12-24T17:55:00Z",
+   "republished": [],
+   "notes": [
+    "Backup: downloads again when a table is very large; each table is read in smaller parts",
+    "Backup: a clear message when the connection breaks while a table is being read"
+   ],
+   "commits": [
+    "1f34ed6",
+    "5cd2276"
+   ],
+   "refs": []
+  },
   {
    "no": 397,
    "build": "20261224-171822",
@@ -6208,11 +6224,10 @@
  ],
  "pending": {
   "notes": [
-   "Backup: downloads again when a table is very large; each table is read in smaller parts",
-   "Backup: a clear message when the connection breaks while a table is being read"
+   "Purchase URD, Profit / Loss: shows only the branch chosen in the top bar; the melting result is marked as all branches together"
   ],
   "commits": [
-   "1f34ed6"
+   "3988d22"
   ]
  }
 }
