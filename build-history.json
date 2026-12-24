@@ -1,16 +1,30 @@
 {
- "generated": "2026-12-22T18:35:38Z",
+ "generated": "2026-12-24T05:34:46Z",
  "source": {
-  "head": "5dd9cea",
-  "commits": 492
+  "head": "d872507",
+  "commits": 494
  },
  "site": {
-  "deploys": 408,
-  "builds": 393,
+  "deploys": 409,
+  "builds": 394,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-22T18:24:22Z"
+  "latest": "2026-12-22T18:44:29Z"
  },
  "builds": [
+  {
+   "no": 394,
+   "build": "20261222-183936",
+   "built": "2026-12-22T18:39:36Z",
+   "published": "2026-12-22T18:44:29Z",
+   "republished": [],
+   "notes": [
+    "Customer Schemes: Receipts has a Take payment button — find the customer by name, mobile, account or card number and the payment form opens"
+   ],
+   "commits": [
+    "4aac8de"
+   ],
+   "refs": []
+  },
   {
    "no": 393,
    "build": "20261222-175840",
@@ -6142,8 +6156,12 @@
  ],
  "pending": {
   "notes": [
-   "Customer Schemes: Receipts has a Take payment button — find the customer by name, mobile, account or card number and the payment form opens"
+   "Refinery Desk: a new Refinery report — choose the dates to see every pouch with its touch and expected fine, each melting with its Jama beside it, and how much more or less came in touch and grams",
+   "Refinery report: Print, PDF, Excel and a phone-size PDF on A4 with ruled tables",
+   "Refinery vouchers, Statement, Old gold book and URD Profit / Loss: tables now have lines between the columns as well as the rows"
   ],
-  "commits": []
+  "commits": [
+   "d872507"
+  ]
  }
 }
