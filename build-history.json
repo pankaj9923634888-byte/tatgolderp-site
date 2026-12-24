@@ -1,16 +1,31 @@
 {
- "generated": "2026-12-24T17:57:21Z",
+ "generated": "2026-12-24T18:05:26Z",
  "source": {
-  "head": "3988d22",
-  "commits": 503
+  "head": "6db22fe",
+  "commits": 505
  },
  "site": {
-  "deploys": 413,
-  "builds": 398,
+  "deploys": 414,
+  "builds": 399,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-24T17:55:00Z"
+  "latest": "2026-12-24T18:01:13Z"
  },
  "builds": [
+  {
+   "no": 399,
+   "build": "20261224-175721",
+   "built": "2026-12-24T17:57:21Z",
+   "published": "2026-12-24T18:01:13Z",
+   "republished": [],
+   "notes": [
+    "Purchase URD, Profit / Loss: shows only the branch chosen in the top bar; the melting result is marked as all branches together"
+   ],
+   "commits": [
+    "3988d22",
+    "1d38b8b"
+   ],
+   "refs": []
+  },
   {
    "no": 398,
    "build": "20261224-175101",
@@ -6224,10 +6239,10 @@
  ],
  "pending": {
   "notes": [
-   "Purchase URD, Profit / Loss: shows only the branch chosen in the top bar; the melting result is marked as all branches together"
+   "Purchase URD, Profit / Loss: with one branch chosen only that branch's figures show; the melting result is under All Branches and Head Office"
   ],
   "commits": [
-   "3988d22"
+   "6db22fe"
   ]
  }
 }
