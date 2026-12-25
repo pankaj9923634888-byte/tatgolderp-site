@@ -6333,7 +6333,8 @@
  ],
  "pending": {
   "notes": [
-   "Incentive, Rates: simpler screen with the rates in plain figures, boxes only while changing them, and the rarely used settings folded"
+   "Incentive, Rates: simpler screen with the rates in plain figures, boxes only while changing them, and the rarely used settings folded",
+   "Customer Schemes, New account: the salesman is chosen at the top of the account and is needed to save"
   ],
   "commits": []
  }
