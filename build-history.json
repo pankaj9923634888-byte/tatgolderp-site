@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25T17:39:57Z",
+ "generated": "2026-12-25T17:56:03Z",
  "source": {
-  "head": "7befd2b",
-  "commits": 510
+  "head": "8a2a981",
+  "commits": 511
  },
  "site": {
   "deploys": 416,
@@ -6277,8 +6277,11 @@
  "pending": {
   "notes": [
    "Customer Schemes: Monthly report with the new schemes and the money received of each sales person, as PDF or Excel",
-   "Manager Desk: a Schemes card for the month, by sales person"
+   "Manager Desk: a Schemes card for the month, by sales person",
+   "Incentive: one simple table with each person's target, sale, scheme and incentive; targets are typed on the table"
   ],
-  "commits": []
+  "commits": [
+   "8a2a981"
+  ]
  }
 }
