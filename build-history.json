@@ -1,16 +1,37 @@
 {
- "generated": "2026-12-25T03:35:32Z",
+ "generated": "2026-12-25T17:39:57Z",
  "source": {
-  "head": "5e5d043",
-  "commits": 507
+  "head": "7befd2b",
+  "commits": 510
  },
  "site": {
-  "deploys": 415,
-  "builds": 400,
+  "deploys": 416,
+  "builds": 401,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-24T18:40:15Z"
+  "latest": "2026-12-25T04:08:54Z"
  },
  "builds": [
+  {
+   "no": 401,
+   "build": "20261225-033533",
+   "built": "2026-12-25T03:35:33Z",
+   "published": "2026-12-25T04:08:54Z",
+   "republished": [],
+   "notes": [
+    "Incentive: the month's staff incentive of each shop from its bills, with sales staff, managers and other departments, on Home and the Manager Desk",
+    "Incentive: rates, slabs, target and each person's type can be changed from any month; a month can be closed and taken as PDF or Excel",
+    "Incentive: every amount can be changed by hand; employees come from HR & Attendance by their designation",
+    "Incentive: managers can change rates, amounts and closing too, while the owner allows it"
+   ],
+   "commits": [
+    "dbdbd2b",
+    "eca8531",
+    "7befd2b"
+   ],
+   "refs": [
+    "sql/303"
+   ]
+  },
   {
    "no": 400,
    "build": "20261224-180526",
@@ -6255,8 +6276,8 @@
  ],
  "pending": {
   "notes": [
-   "Incentive: the month's staff incentive of each shop from its bills, with sales staff, managers and other departments, on Home and the Manager Desk",
-   "Incentive: rates, slabs, target and every amount can be changed by hand, by the owner and the managers; employees come from HR & Attendance by their designation; a month can be closed and taken as PDF or Excel"
+   "Customer Schemes: Monthly report with the new schemes and the money received of each sales person, as PDF or Excel",
+   "Manager Desk: a Schemes card for the month, by sales person"
   ],
   "commits": []
  }
