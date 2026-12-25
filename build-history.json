@@ -1,16 +1,30 @@
 {
- "generated": "2026-12-25T18:13:30Z",
+ "generated": "2026-12-25T18:40:03Z",
  "source": {
-  "head": "a46717f",
-  "commits": 513
+  "head": "cc0be1c",
+  "commits": 514
  },
  "site": {
-  "deploys": 419,
-  "builds": 404,
+  "deploys": 420,
+  "builds": 405,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-25T18:12:50Z"
+  "latest": "2026-12-25T18:30:02Z"
  },
  "builds": [
+  {
+   "no": 405,
+   "build": "20261225-182209",
+   "built": "2026-12-25T18:22:09Z",
+   "published": "2026-12-25T18:30:02Z",
+   "republished": [],
+   "notes": [
+    "Incentive: gold sold and silver sold in separate columns with their totals, and a larger percentage of the target"
+   ],
+   "commits": [
+    "cc0be1c"
+   ],
+   "refs": []
+  },
   {
    "no": 404,
    "build": "20261225-180243",
@@ -6319,7 +6333,7 @@
  ],
  "pending": {
   "notes": [
-   "Incentive: gold sold and silver sold in separate columns with their totals, and a larger percentage of the target"
+   "Incentive, Rates: simpler screen with the rates in plain figures, boxes only while changing them, and the rarely used settings folded"
   ],
   "commits": []
  }
