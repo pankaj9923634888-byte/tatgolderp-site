@@ -1,16 +1,32 @@
 {
- "generated": "2026-12-24T18:05:26Z",
+ "generated": "2026-12-25T03:35:32Z",
  "source": {
-  "head": "6db22fe",
-  "commits": 505
+  "head": "5e5d043",
+  "commits": 507
  },
  "site": {
-  "deploys": 414,
-  "builds": 399,
+  "deploys": 415,
+  "builds": 400,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-24T18:01:13Z"
+  "latest": "2026-12-24T18:40:15Z"
  },
  "builds": [
+  {
+   "no": 400,
+   "build": "20261224-180526",
+   "built": "2026-12-24T18:05:26Z",
+   "published": "2026-12-24T18:40:15Z",
+   "republished": [],
+   "notes": [
+    "Purchase URD, Profit / Loss: with one branch chosen only that branch's figures show; the melting result is under All Branches and Head Office"
+   ],
+   "commits": [
+    "6db22fe",
+    "da03937",
+    "5e5d043"
+   ],
+   "refs": []
+  },
   {
    "no": 399,
    "build": "20261224-175721",
@@ -6239,10 +6255,9 @@
  ],
  "pending": {
   "notes": [
-   "Purchase URD, Profit / Loss: with one branch chosen only that branch's figures show; the melting result is under All Branches and Head Office"
+   "Incentive: the month's staff incentive of each shop from its bills, with sales staff, managers and other departments, on Home and the Manager Desk",
+   "Incentive: rates, slabs, target and every amount can be changed by hand, by the owner and the managers; employees come from HR & Attendance by their designation; a month can be closed and taken as PDF or Excel"
   ],
-  "commits": [
-   "6db22fe"
-  ]
+  "commits": []
  }
 }
