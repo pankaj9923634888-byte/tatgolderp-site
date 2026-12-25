@@ -1,16 +1,31 @@
 {
- "generated": "2026-12-25T17:56:03Z",
+ "generated": "2026-12-25T18:00:48Z",
  "source": {
-  "head": "8a2a981",
-  "commits": 511
+  "head": "2bb74bd",
+  "commits": 512
  },
  "site": {
-  "deploys": 416,
-  "builds": 401,
+  "deploys": 417,
+  "builds": 402,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-25T04:08:54Z"
+  "latest": "2026-12-25T17:57:05Z"
  },
  "builds": [
+  {
+   "no": 402,
+   "build": "20261225-174716",
+   "built": "2026-12-25T17:47:16Z",
+   "published": "2026-12-25T17:57:05Z",
+   "republished": [],
+   "notes": [
+    "Customer Schemes: Monthly report with the new schemes and the money received of each sales person, as PDF or Excel",
+    "Manager Desk: a Schemes card for the month, by sales person"
+   ],
+   "commits": [
+    "8a2a981"
+   ],
+   "refs": []
+  },
   {
    "no": 401,
    "build": "20261225-033533",
@@ -6276,12 +6291,11 @@
  ],
  "pending": {
   "notes": [
-   "Customer Schemes: Monthly report with the new schemes and the money received of each sales person, as PDF or Excel",
-   "Manager Desk: a Schemes card for the month, by sales person",
-   "Incentive: one simple table with each person's target, sale, scheme and incentive; targets are typed on the table"
+   "Incentive: one simple table with each person's target, sale, scheme and incentive; targets are typed on the table",
+   "Customer Schemes on a phone: every column shows, such as Collected in Staff and the counted money in Day closing"
   ],
   "commits": [
-   "8a2a981"
+   "2bb74bd"
   ]
  }
 }
