@@ -1,16 +1,32 @@
 {
- "generated": "2026-12-26T03:38:36Z",
+ "generated": "2026-12-26T03:45:05Z",
  "source": {
-  "head": "10dfa4b",
-  "commits": 516
+  "head": "f535ebf",
+  "commits": 517
  },
  "site": {
-  "deploys": 422,
-  "builds": 407,
+  "deploys": 423,
+  "builds": 408,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-25T19:05:32Z"
+  "latest": "2026-12-26T03:44:39Z"
  },
  "builds": [
+  {
+   "no": 408,
+   "build": "20261226-033841",
+   "built": "2026-12-26T03:38:41Z",
+   "published": "2026-12-26T03:44:39Z",
+   "republished": [],
+   "notes": [
+    "Incentive table: a gold and a silver target for each person, with the percentage done of gold, silver and scheme"
+   ],
+   "commits": [
+    "f535ebf"
+   ],
+   "refs": [
+    "sql/304"
+   ]
+  },
   {
    "no": 407,
    "build": "20261225-185859",
@@ -6361,7 +6377,7 @@
  ],
  "pending": {
   "notes": [
-   "Incentive table: a gold and a silver target for each person, with the percentage done of gold, silver and scheme"
+   "Home search: typing also shows the matching KPIs with their figures, right under the search box, and the matching screens below them"
   ],
   "commits": []
  }
