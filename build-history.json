@@ -1,16 +1,44 @@
 {
- "generated": "2026-12-25T18:40:03Z",
+ "generated": "2026-12-26T03:38:36Z",
  "source": {
-  "head": "cc0be1c",
-  "commits": 514
+  "head": "10dfa4b",
+  "commits": 516
  },
  "site": {
-  "deploys": 420,
-  "builds": 405,
+  "deploys": 422,
+  "builds": 407,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-25T18:30:02Z"
+  "latest": "2026-12-25T19:05:32Z"
  },
  "builds": [
+  {
+   "no": 407,
+   "build": "20261225-185859",
+   "built": "2026-12-25T18:58:59Z",
+   "published": "2026-12-25T19:05:32Z",
+   "republished": [],
+   "notes": [
+    "Customer Schemes, New account: the salesman is chosen at the top of the account and is needed to save"
+   ],
+   "commits": [
+    "10dfa4b"
+   ],
+   "refs": []
+  },
+  {
+   "no": 406,
+   "build": "20261225-184905",
+   "built": "2026-12-25T18:49:05Z",
+   "published": "2026-12-25T18:54:06Z",
+   "republished": [],
+   "notes": [
+    "Incentive, Rates: simpler screen with the rates in plain figures, boxes only while changing them, and the rarely used settings folded"
+   ],
+   "commits": [
+    "6c56a38"
+   ],
+   "refs": []
+  },
   {
    "no": 405,
    "build": "20261225-182209",
@@ -6333,8 +6361,7 @@
  ],
  "pending": {
   "notes": [
-   "Incentive, Rates: simpler screen with the rates in plain figures, boxes only while changing them, and the rarely used settings folded",
-   "Customer Schemes, New account: the salesman is chosen at the top of the account and is needed to save"
+   "Incentive table: a gold and a silver target for each person, with the percentage done of gold, silver and scheme"
   ],
   "commits": []
  }
