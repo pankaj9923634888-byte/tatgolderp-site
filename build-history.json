@@ -1,16 +1,30 @@
 {
- "generated": "2026-12-26T03:45:05Z",
+ "generated": "2026-12-27T09:56:06Z",
  "source": {
-  "head": "f535ebf",
-  "commits": 517
+  "head": "29117fc",
+  "commits": 518
  },
  "site": {
-  "deploys": 423,
-  "builds": 408,
+  "deploys": 424,
+  "builds": 409,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-26T03:44:39Z"
+  "latest": "2026-12-26T03:52:55Z"
  },
  "builds": [
+  {
+   "no": 409,
+   "build": "20261226-034653",
+   "built": "2026-12-26T03:46:53Z",
+   "published": "2026-12-26T03:52:55Z",
+   "republished": [],
+   "notes": [
+    "Home search: typing also shows the matching KPIs with their figures, right under the search box, and the matching screens below them"
+   ],
+   "commits": [
+    "29117fc"
+   ],
+   "refs": []
+  },
   {
    "no": 408,
    "build": "20261226-033841",
@@ -6377,7 +6391,7 @@
  ],
  "pending": {
   "notes": [
-   "Home search: typing also shows the matching KPIs with their figures, right under the search box, and the matching screens below them"
+   "Call campaigns: starting again goes on with the next new number, a skipped number is remembered and comes at the end, and Call back, Interested and No answer are separate lists to call from"
   ],
   "commits": []
  }
