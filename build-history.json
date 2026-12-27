@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T09:56:06Z",
+ "generated": "2026-12-27T10:15:52Z",
  "source": {
   "head": "29117fc",
   "commits": 518
@@ -6391,7 +6391,8 @@
  ],
  "pending": {
   "notes": [
-   "Call campaigns: starting again goes on with the next new number, a skipped number is remembered and comes at the end, and Call back, Interested and No answer are separate lists to call from"
+   "Call campaigns: starting again goes on with the next new number, a skipped number is remembered and comes at the end, and Call back, Interested and No answer are separate lists to call from",
+   "Call campaign result: every figure opens its customers, and each list downloads to Excel or PDF"
   ],
   "commits": []
  }
