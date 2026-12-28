@@ -1,16 +1,41 @@
 {
- "generated": "2026-12-28T17:17:42Z",
+ "generated": "2026-12-28T17:33:34Z",
  "source": {
   "head": "29117fc",
   "commits": 518
  },
  "site": {
-  "deploys": 427,
-  "builds": 412,
+  "deploys": 429,
+  "builds": 414,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-28T17:10:44Z"
+  "latest": "2026-12-28T17:29:21Z"
  },
  "builds": [
+  {
+   "no": 414,
+   "build": "20261228-171742",
+   "built": "2026-12-28T17:17:42Z",
+   "published": "2026-12-28T17:29:21Z",
+   "republished": [],
+   "notes": [
+    "Call campaigns: a campaign can be deleted, after a question that says how many were called"
+   ],
+   "commits": [],
+   "refs": []
+  },
+  {
+   "no": 413,
+   "build": "20261228-171004",
+   "built": "2026-12-28T17:10:04Z",
+   "published": "2026-12-28T17:18:14Z",
+   "republished": [],
+   "notes": [
+    "Customer Order: the Ref — where the customer came from — is asked when an order is taken, and comes filled in on that customer's Sale Bill",
+    "Customer Order: a saved order shows its Ref, which can be set or changed"
+   ],
+   "commits": [],
+   "refs": []
+  },
   {
    "no": 412,
    "build": "20261228-165146",
@@ -6429,9 +6454,8 @@
  ],
  "pending": {
   "notes": [
-   "Customer Order: the Ref — where the customer came from — is asked when an order is taken, and comes filled in on that customer's Sale Bill",
-   "Customer Order: a saved order shows its Ref, which can be set or changed",
-   "Call campaigns: a campaign can be deleted, after a question that says how many were called"
+   "Insights, Ref: Fill Ref fills the bills with no Ref in one window; a customer whose first bill was at another shop gets that shop's name",
+   "Sale Bill and Customer Order: a customer of another shop comes filled in with that shop's name instead of Old customer"
   ],
   "commits": []
  }
