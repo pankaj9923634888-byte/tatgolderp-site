@@ -1,16 +1,41 @@
 {
- "generated": "2026-12-27T10:15:52Z",
+ "generated": "2026-12-28T16:52:28Z",
  "source": {
   "head": "29117fc",
   "commits": 518
  },
  "site": {
-  "deploys": 424,
-  "builds": 409,
+  "deploys": 426,
+  "builds": 411,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-26T03:52:55Z"
+  "latest": "2026-12-27T10:23:33Z"
  },
  "builds": [
+  {
+   "no": 411,
+   "build": "20261227-101552",
+   "built": "2026-12-27T10:15:52Z",
+   "published": "2026-12-27T10:23:33Z",
+   "republished": [],
+   "notes": [
+    "Call campaign result: every figure opens its customers, and each list downloads to Excel or PDF"
+   ],
+   "commits": [],
+   "refs": []
+  },
+  {
+   "no": 410,
+   "build": "20261227-095606",
+   "built": "2026-12-27T09:56:06Z",
+   "published": "2026-12-27T10:08:50Z",
+   "republished": [],
+   "notes": [
+    "Call campaigns: starting again goes on with the next new number; a skipped number comes at the end",
+    "Call campaigns: Call back, Interested and No answer are separate lists to call from"
+   ],
+   "commits": [],
+   "refs": []
+  },
   {
    "no": 409,
    "build": "20261226-034653",
@@ -6391,8 +6416,8 @@
  ],
  "pending": {
   "notes": [
-   "Call campaigns: starting again goes on with the next new number, a skipped number is remembered and comes at the end, and Call back, Interested and No answer are separate lists to call from",
-   "Call campaign result: every figure opens its customers, and each list downloads to Excel or PDF",
+   "Customer Order: the Ref — where the customer came from — is asked when an order is taken, and comes filled in on that customer's Sale Bill",
+   "Customer Order: a saved order shows its Ref, which can be set or changed",
    "Incentive table: bills with no salesman have their own row, so the total is the same as the sale shown on top",
    "Incentive table: each manager's row shows the scheme percentage included in the incentive"
   ],
