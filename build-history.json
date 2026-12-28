@@ -1,16 +1,41 @@
 {
- "generated": "2026-12-28T18:02:24Z",
+ "generated": "2026-12-28T18:13:23Z",
  "source": {
   "head": "29117fc",
   "commits": 518
  },
  "site": {
-  "deploys": 430,
-  "builds": 415,
+  "deploys": 432,
+  "builds": 417,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-28T17:47:14Z"
+  "latest": "2026-12-28T18:10:38Z"
  },
  "builds": [
+  {
+   "no": 417,
+   "build": "20261228-180322",
+   "built": "2026-12-28T18:03:22Z",
+   "published": "2026-12-28T18:10:38Z",
+   "republished": [],
+   "notes": [
+    "Insights, Ref: Fill Ref also lists the bills that say Old customer, so where the customer came from can be set on them"
+   ],
+   "commits": [],
+   "refs": []
+  },
+  {
+   "no": 416,
+   "build": "20261228-175917",
+   "built": "2026-12-28T17:59:17Z",
+   "published": "2026-12-28T18:06:46Z",
+   "republished": [],
+   "notes": [
+    "Owner Dashboard: a Labour Charge tile — the total labour, the discount given and the final labour of the period",
+    "Owner Dashboard: the Labour Charge report shows the labour by metal and bill by bill, with search, PDF and Excel"
+   ],
+   "commits": [],
+   "refs": []
+  },
   {
    "no": 415,
    "build": "20261228-173938",
@@ -6467,9 +6492,7 @@
  ],
  "pending": {
   "notes": [
-   "Owner Dashboard: a Labour Charge tile — the total labour, the discount given and the final labour of the period",
-   "Owner Dashboard: the Labour Charge report shows the labour by metal and bill by bill, with search, PDF and Excel",
-   "Insights, Ref: Fill Ref also lists the bills that say Old customer, so where the customer came from can be set on them"
+   "Insights, Ref: pressing Old customer opens its customers with a Ref to pick beside each name"
   ],
   "commits": []
  }
