@@ -1,16 +1,29 @@
 {
- "generated": "2026-12-28T16:52:28Z",
+ "generated": "2026-12-28T17:17:42Z",
  "source": {
   "head": "29117fc",
   "commits": 518
  },
  "site": {
-  "deploys": 426,
-  "builds": 411,
+  "deploys": 427,
+  "builds": 412,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-27T10:23:33Z"
+  "latest": "2026-12-28T17:10:44Z"
  },
  "builds": [
+  {
+   "no": 412,
+   "build": "20261228-165146",
+   "built": "2026-12-28T16:51:46Z",
+   "published": "2026-12-28T17:10:44Z",
+   "republished": [],
+   "notes": [
+    "Incentive table: bills with no salesman have their own row, so the total is the same as the sale shown on top",
+    "Incentive table: each manager's row shows the scheme percentage included in the incentive"
+   ],
+   "commits": [],
+   "refs": []
+  },
   {
    "no": 411,
    "build": "20261227-101552",
@@ -6418,8 +6431,7 @@
   "notes": [
    "Customer Order: the Ref — where the customer came from — is asked when an order is taken, and comes filled in on that customer's Sale Bill",
    "Customer Order: a saved order shows its Ref, which can be set or changed",
-   "Incentive table: bills with no salesman have their own row, so the total is the same as the sale shown on top",
-   "Incentive table: each manager's row shows the scheme percentage included in the incentive"
+   "Call campaigns: a campaign can be deleted, after a question that says how many were called"
   ],
   "commits": []
  }
