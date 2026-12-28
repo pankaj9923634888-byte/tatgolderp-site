@@ -5,12 +5,32 @@
   "commits": 518
  },
  "site": {
-  "deploys": 429,
-  "builds": 414,
+  "deploys": 430,
+  "builds": 415,
   "first": "2026-09-08T18:49:30Z",
-  "latest": "2026-12-28T17:29:21Z"
+  "latest": "2026-12-28T17:47:14Z"
+ },
+ "pending": {
+  "notes": [
+   "Owner Dashboard: a Labour Charge tile — the total labour, the discount given and the final labour of the period",
+   "Owner Dashboard: the Labour Charge report shows the labour by metal and bill by bill, with search, PDF and Excel"
+  ],
+  "commits": []
  },
  "builds": [
+  {
+   "no": 415,
+   "build": "20261228-173938",
+   "built": "2026-12-28T17:39:38Z",
+   "published": "2026-12-28T17:47:14Z",
+   "republished": [],
+   "notes": [
+    "Insights, Ref: Fill Ref fills the bills with no Ref in one window; a customer whose first bill was at another shop gets that shop's name",
+    "Sale Bill and Customer Order: a customer of another shop comes filled in with that shop's name instead of Old customer"
+   ],
+   "commits": [],
+   "refs": []
+  },
   {
    "no": 414,
    "build": "20261228-171742",
@@ -6451,12 +6471,5 @@
    "commits": [],
    "refs": []
   }
- ],
- "pending": {
-  "notes": [
-   "Insights, Ref: Fill Ref fills the bills with no Ref in one window; a customer whose first bill was at another shop gets that shop's name",
-   "Sale Bill and Customer Order: a customer of another shop comes filled in with that shop's name instead of Old customer"
-  ],
-  "commits": []
- }
+ ]
 }
