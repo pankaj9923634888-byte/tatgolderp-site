@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T17:33:34Z",
+ "generated": "2026-12-28T18:02:24Z",
  "source": {
   "head": "29117fc",
   "commits": 518
@@ -9,13 +9,6 @@
   "builds": 415,
   "first": "2026-09-08T18:49:30Z",
   "latest": "2026-12-28T17:47:14Z"
- },
- "pending": {
-  "notes": [
-   "Owner Dashboard: a Labour Charge tile — the total labour, the discount given and the final labour of the period",
-   "Owner Dashboard: the Labour Charge report shows the labour by metal and bill by bill, with search, PDF and Excel"
-  ],
-  "commits": []
  },
  "builds": [
   {
@@ -6471,5 +6464,13 @@
    "commits": [],
    "refs": []
   }
- ]
+ ],
+ "pending": {
+  "notes": [
+   "Owner Dashboard: a Labour Charge tile — the total labour, the discount given and the final labour of the period",
+   "Owner Dashboard: the Labour Charge report shows the labour by metal and bill by bill, with search, PDF and Excel",
+   "Insights, Ref: Fill Ref also lists the bills that say Old customer, so where the customer came from can be set on them"
+  ],
+  "commits": []
+ }
 }
