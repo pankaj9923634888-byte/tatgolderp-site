@@ -115,6 +115,8 @@
         <button class="btn" id="hr-add" type="button">＋ Add employee</button>
         <button class="btn ghost" id="hr-attendance" type="button" ${!active.length || window.me?.canManualAttendance === false ? "disabled" : ""}>Attendance</button>
         <button class="btn ghost" id="hr-payroll" type="button" ${!active.length ? "disabled" : ""}>Run payroll</button>
+        <button class="btn ghost" id="hr-slips" type="button" ${!active.length ? "disabled" : ""}>Salary slip</button>
+        <button class="btn ghost" id="hr-att-report" type="button" ${!active.length ? "disabled" : ""}>Attendance report</button>
         <button class="btn ghost" id="hr-ask" type="button">Ask HR</button>
       </div>
 
@@ -156,6 +158,8 @@
     $("#hr-first")?.addEventListener("click", () => employeeForm());
     $("#hr-attendance").onclick = () => attendanceForm(boardDay());   // opens on the day the board shows
     $("#hr-payroll").onclick = () => payrollForm();
+    $("#hr-slips").onclick = () => slipForm();
+    $("#hr-att-report").onclick = () => attendanceReport();
     $("#hr-ask").onclick = askForm;
     document.querySelectorAll("[data-edit]").forEach(b => { b.onclick = () => employeeForm(b.dataset.edit); });
     document.querySelectorAll("[data-report]").forEach(b => { b.onclick = () => employeeReport(b.dataset.report); });
@@ -669,7 +673,7 @@
       await open(); el.close();
     }));
     el.querySelector("#pay-csv")?.addEventListener("click", () => downloadRegister(p));
-    el.querySelectorAll("[data-slip]").forEach(b => { b.onclick = () => payslip(p, p.lines[Number(b.dataset.slip)]); });
+    el.querySelectorAll("[data-slip]").forEach(b => { b.onclick = () => slipForm(p.month, p.lines[Number(b.dataset.slip)].employeeId); });
   }
 
   function downloadRegister(p) {
@@ -685,32 +689,132 @@
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  function payslip(p, l) {
-    const company = (window.HR_CONFIG?.COMPANY) || "";
-    const legal = (window.HR_CONFIG?.COMPANY_LEGAL) || "";
-    const rows = [["Monthly salary", amount(l.monthlySalary)], ["Days paid", `${l.eligibleDays} of ${l.calendarDays}`],
-      ["Unpaid days", l.unpaidDays], ["Gross earnings", amount(l.gross)], ["Loss of pay", "− " + amount(l.lossOfPay)],
-      ["Late marks / deduction days", `${l.lateMarks||0} / ${l.lateDeductionDays||0}`], ["Overtime hours", l.overtimeHours||0], ["Overtime pay", amount(l.overtimePay||0)], ["Employee PF", "− " + amount(l.pf)], ["Net salary", amount(l.net)],
-      ["Employer PF (company contribution)", amount(l.employerPF)]];
-    const html = `<h3>${esc(company)}</h3><p class="dim">${esc(legal)}${legal ? " · " : ""}Payslip · ${esc(p.month)}</p>
-      <h4>${esc(l.name)}</h4><p class="dim">${esc(l.designation || "Employee")}${l.branch ? " · " + esc(l.branch) : ""}</p>
-      <div class="table"><table><tbody>${rows.map(([k, v]) => `<tr><td>${k}</td><td class="num">${esc(v)}</td></tr>`).join("")}</tbody></table></div>
-      <p class="note">Approved by ${esc(p.approvedBy || "Admin")} on ${dmy(String(p.approvedAt || "").slice(0, 10))}. This payslip records the salary calculation; it is not a payment confirmation.</p>`;
-    const el = dialog("Payslip · " + l.name, `<div id="slip">${html}</div><button class="btn save" id="slip-print" type="button">Print or save as PDF</button>`);
-    el.querySelector("#slip-print").onclick = () => {
-      // Printed from its own frame so nothing else on screen ends up on the page.
-      const frame = document.createElement("iframe");
-      frame.title = "Payslip"; frame.style.cssText = "position:fixed;width:1px;height:1px;left:-10000px;border:0";
-      frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.print(); setTimeout(() => frame.remove(), 60000); };
-      frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><title>Payslip ${esc(l.name)} ${esc(p.month)}</title>
-        <style>body{font:14px -apple-system,system-ui,sans-serif;padding:32px;color:#1B1917}
-        h3{font-size:22px;margin:0} h4{font-size:16px;margin:20px 0 2px} p{margin:4px 0}
-        table{width:100%;border-collapse:collapse;margin-top:14px}
-        td{padding:11px 8px;border-bottom:1px solid #E6E1D9} td.num{text-align:right}
-        .dim,.note{color:#736C63;font-size:12px} @page{size:A4;margin:18mm}</style></head>
-        <body>${el.querySelector("#slip").innerHTML}</body></html>`;
-      document.body.append(frame);
-    };
+  // ---------------------------------------------------------------- salary slip and attendance report (r349)
+  // 31 Dec 2026, "hr kpi la salary slip and attdance report manager la genrate karta yeil asa kara": both are made straight from the
+  // HR screen, by every login that opens it (owner and managers). They only read. The PDF / Excel is drawn by the ERP page.
+  const monthLabel = m => new Date(m + "-01T00:00:00Z").toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
+  function monthOptions(selected) {
+    const first = state.employees.map(e => e.joined).filter(Boolean).sort()[0]?.slice(0, 7) || "", [y, m] = C.today().split("-").map(Number);
+    const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(y, m - 1 - i, 1)).toISOString().slice(0, 7)).filter((x, i) => !i || x >= first);
+    if (selected && !months.includes(selected)) months.push(selected);
+    return months.map(x => `<option value="${x}"${x === selected ? " selected" : ""}>${monthLabel(x)}</option>`).join("");
+  }
+  const reportButtons = excel => `<div class="row" style="margin-top:14px"><button class="btn" type="button" data-doc="pdf" disabled>PDF</button>
+    <button class="btn ghost" type="button" data-doc="print" disabled>Print</button>${excel ? '<button class="btn ghost" type="button" data-doc="xlsx" disabled>Excel</button>' : ""}</div>`;
+  const makeDocument = (kind, data, format) => {
+    if (typeof sb.document !== "function") throw new Error("Refresh the page once, then try again.");
+    return sb.document(kind, data, format);
+  };
+
+  function slipForm(month, employeeId) {
+    // the month being paid: the running month from the 25th on, before that the month that has ended
+    const today = C.today(), start = month || (today.slice(8) >= "25" ? today : shiftDay(today.slice(0, 8) + "01", -1)).slice(0, 7);
+    const el = dialog("Salary slip", `<div class="fields">
+        <label for="slip-month">Month<select class="input" id="slip-month">${monthOptions(start)}</select></label>
+        <label for="slip-emp">Employee<select class="input" id="slip-emp"></select></label></div>
+      ${reportButtons(false)}<div id="slip-body"></div>`, true);
+    const monthSel = el.querySelector("#slip-month"), empSel = el.querySelector("#slip-emp"), body = el.querySelector("#slip-body"), buttons = el.querySelectorAll("[data-doc]");
+    let pay = null, turn = 0;
+    const chosen = () => pay.lines.filter(l => !empSel.value || l.employeeId === empSel.value);
+    function draw() {
+      body.innerHTML = `<p style="margin-top:14px">${tag(pay.approved ? "Approved" : "Draft")} <span class="dim">${pay.approved
+          ? `Approved by ${esc(String(pay.approvedBy || "Admin").split("@")[0])} on ${dmy(pay.approvedOn)}` : "Payroll not approved yet"}</span></p>
+        ${pay.approved ? "" : `<p class="notice">${esc(monthLabel(pay.month))} is not approved, so the slip prints DRAFT across the page. For the final slip, approve the month under Run payroll first.</p>`}
+        ${payrollTable(chosen())}`;
+    }
+    async function load() {
+      const mine = ++turn, m = monthSel.value, keep = pay ? empSel.value : employeeId || "";
+      buttons.forEach(b => { b.disabled = true; }); el.querySelector("#hr-error").hidden = true;
+      body.innerHTML = '<p class="dim" style="margin-top:14px">Working it out…</p>';
+      const p = state.payroll.find(x => x.month === m && x.status === "Approved");
+      let next = p && { month: m, approved: true, approvedBy: p.approvedBy, approvedOn: istDay(p.approvedAt), on: istDay(p.approvedAt), lines: p.lines };
+      if (!next) {   // the server works the salary out exactly as Run payroll does; nothing is saved
+        const { data, error } = await sb.rpc("hr_payroll_preview", { p_month: m });
+        if (mine !== turn || !el.isConnected) return;
+        if (error) { body.innerHTML = ""; showError(el, error); return; }
+        next = { month: m, approved: false, on: data.computedOn, lines: data.lines };
+      }
+      pay = next;
+      empSel.innerHTML = `<option value="">All employees · ${pay.lines.length}</option>` + pay.lines.map(l => `<option value="${esc(l.employeeId)}">${esc(l.name)}</option>`).join("");
+      empSel.value = pay.lines.some(l => l.employeeId === keep) ? keep : "";
+      draw(); buttons.forEach(b => { b.disabled = false; });
+    }
+    monthSel.onchange = load; empSel.onchange = () => { if (pay) draw(); };
+    buttons.forEach(b => { b.onclick = () => run(el, () => makeDocument("slips", { month: pay.month, approved: pay.approved, approvedBy: pay.approvedBy, approvedOn: pay.approvedOn,
+      lines: chosen().map(l => slipLine(l, pay)) }, b.dataset.doc)); });
+    load();
+  }
+  const istDay = value => value ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value)) : "";
+  // The days printed on a slip are counted from the attendance; when an employee's weekly off or joining date was changed after the
+  // approval they can differ from the approved salary — then they are left out, never printed against figures they do not explain.
+  function slipLine(l, pay) {
+    const e = findEmployee(l.employeeId); if (!e) return l;
+    const r = C.countDays(state, e, C.monthDates(pay.month).filter(d => d >= e.joined), pay.on), c = r.counts;
+    const same = r.unpaidDays + Number(l.lateDeductionDays || 0) === Number(l.unpaidDays);
+    return { ...l, joined: e.joined, days: same ? [["Present", c.Present], ["Half day", c["Half day"]], ["Leave", c["Paid leave"] + c["Sick leave"] + c["Unpaid leave"]], ["Weekly off", c["Holiday / weekly off"]], ["Absent", c.Absent]] : undefined };
+  }
+
+  const MARK = { Present: "P", "Half day": "H", Absent: "A", "Paid leave": "PL", "Sick leave": "SL", "Unpaid leave": "UL", "Holiday / weekly off": "W" };
+  // One employee's month up to `upto`. A late mark is the payroll's own (three = half a day). Today counts only once it is marked.
+  function monthOf(e, month, upto) {
+    const today = C.today(), totals = { present: 0, late: 0, half: 0, absent: 0, leave: 0, off: 0, unpaid: 0 };
+    const days = C.monthDates(month).map(date => {
+      const row = state.attendance.find(a => a.employeeId === e.id && a.date === date);
+      let status = date < e.joined || date > upto ? "" : C.effectiveStatus(state, e, date, upto);
+      if (date === today && status === "Absent" && C.record(state, e.id, date) === "Not marked") status = "";
+      const late = status === "Present" && row?.lateMark === true && Number(row.policyVersion) === 2;
+      if (status === "Present") totals.present++; else if (status === "Half day") totals.half++; else if (status === "Absent") totals.absent++;
+      else if (status === "Holiday / weekly off") totals.off++; else if (/leave$/.test(status)) totals.leave++;
+      if (late) totals.late++;
+      totals.unpaid += status === "Absent" || status === "Unpaid leave" ? 1 : status === "Half day" ? 0.5 : 0;
+      const minutes = row?.checkIn && row?.checkOut ? Math.max(0, Math.round((new Date(row.checkOut) - new Date(row.checkIn)) / 60000)) : null;
+      return { date, day: C.weekday(date), status, late, mark: late ? "L" : MARK[status] || "", in: C.istTime(row?.checkIn) || "", out: C.istTime(row?.checkOut) || "", hours: minutes == null ? "" : C.hhmm(minutes) };
+    });
+    const adj = C.payAdjustments(state, e, month + "-01", upto);
+    totals.unpaid += adj.lateDeductionDays;
+    return { days, totals, overtimeHours: adj.overtimeHours };
+  }
+
+  function attendanceReport() {
+    const el = dialog("Attendance report", `<div class="fields">
+        <label for="ar-month">Month<select class="input" id="ar-month">${monthOptions(boardDay().slice(0, 7))}</select></label>
+        <label for="ar-shop">Shop<select class="input" id="ar-shop"></select></label>
+        <label for="ar-emp">Employee<select class="input" id="ar-emp"></select></label></div>
+      ${reportButtons(true)}<div id="ar-body"></div>`, true);
+    const monthSel = el.querySelector("#ar-month"), shopSel = el.querySelector("#ar-shop"), empSel = el.querySelector("#ar-emp"), buttons = el.querySelectorAll("[data-doc]");
+    const shopOf = e => e.branch || "Unassigned", upto = () => { const last = C.monthDates(monthSel.value).slice(-1)[0], t = C.today(); return last < t ? last : t; };
+    // everyone employed that month; an archived employee only when the month holds his attendance
+    const staff = () => state.employees.filter(e => e.joined <= upto() && (e.active || state.attendance.some(a => a.employeeId === e.id && a.date.startsWith(monthSel.value))))
+      .sort((a, b) => shopOf(a).localeCompare(shopOf(b)) || a.name.localeCompare(b.name));
+    const inShop = () => staff().filter(e => !shopSel.value || shopOf(e) === shopSel.value);
+    const fill = (select, all, list) => { const keep = select.value; select.innerHTML = `<option value="">${all}</option>` + list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(""); select.value = list.some(([v]) => v === keep) ? keep : ""; };
+    let kind = "sheet", data = null;
+    function draw() {
+      fill(shopSel, "All shops", [...new Set(staff().map(shopOf))].map(s => [s, s]));
+      fill(empSel, "All employees", inShop().map(e => [e.id, e.name]));
+      const month = monthSel.value, end = upto(), one = empSel.value && findEmployee(empSel.value), list = one ? [one] : inShop(), figures = list.map(e => monthOf(e, month, end));
+      const box = el.querySelector("#ar-body");
+      buttons.forEach(b => { b.disabled = !list.length; });
+      if (!list.length) { data = null; box.innerHTML = '<p class="dim" style="margin-top:14px">Nobody was employed in this month.</p>'; return; }
+      const t = f => f.totals;
+      if (one) {
+        const f = figures[0]; kind = "days";
+        data = { month, upto: end, name: one.name, designation: one.designation, branch: one.branch, totals: f.totals, overtimeHours: f.overtimeHours,
+          rows: f.days.filter(d => d.date >= one.joined && d.date <= end).map(d => ({ ...d, status: d.status || "Not marked" })) };
+        box.innerHTML = `<p class="dim" style="margin-top:14px">Present ${t(f).present} · late ${t(f).late} · half day ${t(f).half} · absent ${t(f).absent} · leave ${t(f).leave} · weekly off ${t(f).off} · <b>unpaid days ${t(f).unpaid}</b></p>
+          <div class="table"><table><thead><tr><th>Date</th><th>Day</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th></tr></thead><tbody>
+          ${data.rows.map(d => `<tr><td>${dmy(d.date)}</td><td>${d.day}</td><td>${d.in || "–"}</td><td>${d.out || "–"}</td><td>${d.hours || "–"}</td><td>${tag(d.status)}${d.late ? " " + tag("Late mark") : ""}</td></tr>`).join("")}</tbody></table></div>`;
+      } else {
+        kind = "sheet";
+        data = { month, upto: end, scope: shopSel.value || "All shops", days: C.monthDates(month).map((d, i) => ({ n: i + 1, day: C.weekday(d) })),
+          rows: list.map((e, i) => ({ name: e.name, designation: e.designation, branch: e.branch, marks: figures[i].days.map(d => d.mark), totals: figures[i].totals })) };
+        box.innerHTML = `<div class="table"><table><thead><tr><th>Employee</th><th class="num">Present</th><th class="num">Late</th><th class="num">Half day</th><th class="num">Absent</th><th class="num">Leave</th><th class="num">Weekly off</th><th class="num">Unpaid days</th></tr></thead><tbody>
+          ${data.rows.map(r => `<tr><td>${esc(r.name)}<div class="dim">${esc(r.branch || "")}</div></td>${["present", "late", "half", "absent", "leave", "off", "unpaid"].map(k => `<td class="num">${k === "unpaid" ? `<b>${r.totals[k]}</b>` : r.totals[k]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+          <p class="note">The PDF and the Excel carry every date of the month. Choose one employee for his in and out times.</p>`;
+      }
+    }
+    [monthSel, shopSel, empSel].forEach(s => { s.onchange = draw; }); draw();
+    buttons.forEach(b => { b.onclick = () => run(el, () => makeDocument(kind, data, b.dataset.doc)); });
   }
 
   // ---------------------------------------------------------------- ask HR

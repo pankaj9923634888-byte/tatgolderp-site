@@ -71,7 +71,7 @@ h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7C7C82;ma
   .tabbar{padding:8px 8px 0;overflow-x:auto;flex-wrap:nowrap}
   .heading{flex-wrap:nowrap;gap:8px;margin:0 0 8px}.heading h2{display:none}.heading .dim{font-size:12px}
   .heading .btn{min-height:34px;padding:6px 10px;font-size:12px}
-  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.actions .btn{width:100%;min-height:36px;padding:6px 4px;font-size:12px;border-radius:10px}
+  .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}.actions .btn{width:100%;min-height:36px;padding:6px 4px;font-size:12px;border-radius:10px}
   .employee-kpi-grid{grid-template-columns:1fr;gap:6px}
   .emp{min-height:54px;padding:7px 10px 7px 9px;gap:8px}
   .emp-status{max-width:44%}.emp-status small{display:none}
@@ -83,3 +83,6 @@ h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7C7C82;ma
   .panel{padding:12px}
   dialog{width:100%;max-height:92dvh;border-radius:16px}
 }
+
+/* r349: the ruled tables of the HR reports (salary slip, attendance report, payroll) carry vertical lines too */
+.table th+th,.table td+td{border-left:1px solid var(--line)}

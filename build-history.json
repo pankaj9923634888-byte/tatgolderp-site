@@ -6504,7 +6504,8 @@
  ],
  "pending": {
   "notes": [
-   "Labour Charge: the purity under each metal and beside each bill, on the screen and in the PDF and Excel; pressing a purity shows its bills"
+   "Labour Charge: the purity under each metal and beside each bill, on the screen and in the PDF and Excel; pressing a purity shows its bills",
+   "Insights, Ref: Sales by Ref is a wheel; pressing a part, a name or the middle opens the table","HR: Salary slip — a PDF or a print for one employee or for all, made by the owner and the managers; a month not approved yet prints DRAFT","HR: Attendance report of a month — all staff on one A4 sheet or one employee day by day, as PDF, print or Excel"
   ],
   "commits": []
  }
